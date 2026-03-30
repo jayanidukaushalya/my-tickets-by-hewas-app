@@ -206,17 +206,6 @@
                                 tools:text="02 Tickets Purchased" />
                         </LinearLayout>
 
-                        <!-- Purchase Summary (inside the same card to match UI standards) -->
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/spacing_md"
-                            android:text="@string/label_purchase_summary"
-                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                            android:textColor="@color/on_surface_variant"
-                            android:alpha="0.6"
-                            android:letterSpacing="0.1" />
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

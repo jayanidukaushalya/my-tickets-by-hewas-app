@@ -128,7 +128,17 @@ public class TicketDetailFragment extends Fragment {
             int qty
     ) {
         binding.textEventTitle.setText(eventTitle != null ? eventTitle : "");
-        binding.textEventDate.setText(eventDate != null ? eventDate : "");
+        if (eventDate != null && eventDate.contains(" | ")) {
+            String[] parts = eventDate.split("\\s*\\|\\s*");
+            if (parts.length >= 2) {
+                // Keep only "Date | Time" and discard the rest (Location)
+                binding.textEventDate.setText(parts[0] + " | " + parts[1]);
+            } else {
+                binding.textEventDate.setText(eventDate);
+            }
+        } else {
+            binding.textEventDate.setText(eventDate != null ? eventDate : "");
+        }
         binding.textPurchaseDate.setText(purchaseDate != null ? purchaseDate : "");
         binding.textTicketQty.setText(qty + " Tickets Purchased");
         binding.textTicketPrice.setText(getString(R.string.format_price, price * qty));
