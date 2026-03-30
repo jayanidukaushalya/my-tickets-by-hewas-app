@@ -103,9 +103,11 @@ public class ProfileFragment extends Fragment {
             if (tickets == null || tickets.isEmpty()) {
                 binding.layoutNoTickets.setVisibility(View.VISIBLE);
                 binding.recyclerTickets.setVisibility(View.GONE);
+                binding.layoutOfflineNote.setVisibility(View.GONE);
             } else {
                 binding.layoutNoTickets.setVisibility(View.GONE);
                 binding.recyclerTickets.setVisibility(View.VISIBLE);
+                binding.layoutOfflineNote.setVisibility(View.VISIBLE);
                 // Put already-used (activated) tickets at the bottom.
                 ArrayList<Ticket> sorted = new ArrayList<>(tickets);
                 sorted.sort((a, b) -> Boolean.compare(a.isUsed(), b.isUsed()));
