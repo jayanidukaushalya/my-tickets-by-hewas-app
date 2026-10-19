@@ -11,6 +11,8 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 
 import com.jayanidukaushalya.myticketsbyhewas.R;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Ticket;
@@ -21,6 +23,7 @@ public class AdminFragment extends Fragment {
 
     private FragmentAdminBinding binding;
     private AdminViewModel viewModel;
+    private boolean didNavigateToEvents = false;
 
     @Nullable
     @Override
@@ -34,10 +37,12 @@ public class AdminFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        viewModel = new ViewModelProvider(this).get(AdminViewModel.class);
+        viewModel = new ViewModelProvider(requireActivity()).get(AdminViewModel.class);
         observeViewModel();
+        binding.buttonAdminSignIn.setOnClickListener(v -> signIn());
         binding.buttonValidate.setOnClickListener(v -> validateTicket());
         binding.buttonScanQr.setOnClickListener(v -> onScanQrClicked());
+
         binding.editTicketId.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 validateTicket();
@@ -50,8 +55,30 @@ public class AdminFragment extends Fragment {
     private void observeViewModel() {
         viewModel.getIsLoading().observe(getViewLifecycleOwner(), isLoading -> {
             binding.progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
+            binding.buttonAdminSignIn.setEnabled(!isLoading);
             binding.buttonValidate.setEnabled(!isLoading);
+            binding.buttonScanQr.setEnabled(!isLoading);
         });
+
+        viewModel.getIsAuthenticated().observe(getViewLifecycleOwner(), isAuthenticated -> {
+            // After login, navigate to the admin events list.
+            if (Boolean.TRUE.equals(isAuthenticated) && !didNavigateToEvents) {
+                didNavigateToEvents = true;
+                NavController nav = Navigation.findNavController(requireView());
+                nav.navigate(R.id.action_admin_to_admin_events);
+                return;
+            }
+
+            // When unauthenticated, show the Better Auth login section.
+            boolean authed = Boolean.TRUE.equals(isAuthenticated);
+            binding.layoutLogin.setVisibility(authed ? View.GONE : View.VISIBLE);
+            binding.layoutTicketCheck.setVisibility(View.GONE);
+
+            binding.cardResult.setVisibility(View.GONE);
+            binding.textAwaiting.setVisibility(View.GONE);
+            binding.textLoginError.setVisibility(View.GONE);
+        });
+
         viewModel.getValidatedTicket().observe(getViewLifecycleOwner(), ticket -> {
             if (ticket != null) showValidationResult(ticket);
         });
@@ -67,11 +94,18 @@ public class AdminFragment extends Fragment {
         viewModel.validateTicket(ticketId);
     }
 
+    private void signIn() {
+        String email = binding.editAdminEmail.getText() != null ? binding.editAdminEmail.getText().toString() : "";
+        String password = binding.editAdminPassword.getText() != null ? binding.editAdminPassword.getText().toString() : "";
+        viewModel.signIn(email, password);
+    }
+
     private void showValidationResult(Ticket ticket) {
         binding.textAwaiting.setVisibility(View.GONE);
         binding.cardResult.setVisibility(View.VISIBLE);
+        binding.textLoginError.setVisibility(View.GONE);
         if (ticket.isValid()) {
-            binding.textResultStatus.setText(getString(R.string.label_ticket_valid));
+            binding.textResultStatus.setText(getString(R.string.label_ticket_status_valid));
             binding.textResultStatus.setTextColor(
                     ContextCompat.getColor(requireContext(), R.color.ticket_valid)
             );
@@ -79,7 +113,7 @@ public class AdminFragment extends Fragment {
                     ContextCompat.getColor(requireContext(), R.color.tertiary_container)
             );
         } else if (ticket.isUsed()) {
-            binding.textResultStatus.setText(getString(R.string.label_ticket_used));
+            binding.textResultStatus.setText(getString(R.string.label_ticket_status_used));
             binding.textResultStatus.setTextColor(
                     ContextCompat.getColor(requireContext(), R.color.ticket_used)
             );
@@ -87,7 +121,7 @@ public class AdminFragment extends Fragment {
                     ContextCompat.getColor(requireContext(), R.color.surface_variant)
             );
         } else {
-            binding.textResultStatus.setText(getString(R.string.label_ticket_expired));
+            binding.textResultStatus.setText(getString(R.string.label_ticket_status_expired));
             binding.textResultStatus.setTextColor(
                     ContextCompat.getColor(requireContext(), R.color.ticket_expired)
             );
@@ -100,9 +134,20 @@ public class AdminFragment extends Fragment {
     }
 
     private void showValidationError(String error) {
+        // If user is not authenticated, display errors on the login section instead.
+        boolean showingLogin = binding.layoutLogin.getVisibility() == View.VISIBLE;
+        if (showingLogin) {
+            binding.cardResult.setVisibility(View.GONE);
+            binding.textAwaiting.setVisibility(View.GONE);
+            binding.textLoginError.setText(error);
+            binding.textLoginError.setVisibility(View.VISIBLE);
+            return;
+        }
+
         binding.textAwaiting.setVisibility(View.GONE);
         binding.cardResult.setVisibility(View.VISIBLE);
-        binding.textResultStatus.setText(getString(R.string.label_ticket_not_found));
+        binding.textLoginError.setVisibility(View.GONE);
+        binding.textResultStatus.setText(getString(R.string.label_scanner_not_found));
         binding.textResultStatus.setTextColor(
                 ContextCompat.getColor(requireContext(), R.color.error)
         );

@@ -82,6 +82,42 @@
         android:id="@+id/nav_admin"
         android:name="com.jayanidukaushalya.myticketsbyhewas.ui.admin.AdminFragment"
         android:label="@string/nav_admin"
-        tools:layout="@layout/fragment_admin" />
+        tools:layout="@layout/fragment_admin">
+        <action
+            android:id="@+id/action_admin_to_admin_events"
+            app:destination="@id/nav_admin_events"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_admin_events"
+        android:name="com.jayanidukaushalya.myticketsbyhewas.ui.admin.AdminEventsFragment"
+        android:label="@string/title_admin_events"
+        tools:layout="@layout/fragment_admin_events">
+        <action
+            android:id="@+id/action_admin_events_to_scanner"
+            app:destination="@id/nav_admin_scanner"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_admin_scanner"
+        android:name="com.jayanidukaushalya.myticketsbyhewas.ui.admin.AdminScannerFragment"
+        android:label="@string/title_admin_scanner"
+        tools:layout="@layout/fragment_admin_scanner">
+        <argument
+            android:name="eventId"
+            app:argType="string" />
+        <argument
+            android:name="eventName"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
 
 </navigation>

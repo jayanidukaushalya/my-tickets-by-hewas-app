@@ -142,28 +142,47 @@ public class TicketRepository {
             String ticketId,
             String authToken,
             MutableLiveData<Ticket> ticketData,
-            MutableLiveData<String> errorData
+            MutableLiveData<String> errorData,
+            @Nullable Runnable onComplete,
+            @Nullable Runnable onUnauthorized
     ) {
         retrofitClient.getApiService()
                 .validateTicket(ticketId, "Bearer " + authToken)
                 .enqueue(new Callback<Ticket>() {
                     @Override
                     public void onResponse(Call<Ticket> call, Response<Ticket> response) {
-                        if (response.isSuccessful() && response.body() != null) {
-                            Ticket t = response.body();
-                            ticketData.postValue(t);
-                            // Keep local cache in sync.
-                            if (t.getId() != null) {
-                                ioExecutor.execute(() -> ticketDao.updateStatus(t.getId(), t.getStatus()));
+                        try {
+                            if (response.isSuccessful() && response.body() != null) {
+                                Ticket t = response.body();
+                                ticketData.postValue(t);
+
+                                // Keep local cache in sync.
+                                if (t.getId() != null) {
+                                    ioExecutor.execute(() -> ticketDao.updateStatus(t.getId(), t.getStatus()));
+                                }
+                            } else {
+                                int code = response.code();
+                                if (code == 401 || code == 403) {
+                                    errorData.postValue("Unauthorized - please sign in again.");
+                                    if (onUnauthorized != null) onUnauthorized.run();
+                                } else {
+                                    errorData.postValue(
+                                            "Ticket validation failed. Code: " + code
+                                    );
+                                }
                             }
-                        } else {
-                            errorData.postValue("Ticket not found. Code: " + response.code());
+                        } finally {
+                            if (onComplete != null) onComplete.run();
                         }
                     }
 
                     @Override
                     public void onFailure(Call<Ticket> call, Throwable throwable) {
-                        errorData.postValue(throwable.getMessage());
+                        try {
+                            errorData.postValue(throwable.getMessage());
+                        } finally {
+                            if (onComplete != null) onComplete.run();
+                        }
                     }
                 });
     }
