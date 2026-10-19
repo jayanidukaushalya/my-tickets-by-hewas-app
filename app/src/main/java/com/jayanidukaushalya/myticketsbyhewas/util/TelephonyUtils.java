@@ -35,29 +35,6 @@ public final class TelephonyUtils {
         return start(context, intent);
     }
 
-    public static String networkOperatorName(Context context) {
-        TelephonyManager telephonyManager = context.getSystemService(TelephonyManager.class);
-        if (telephonyManager == null) return "";
-        String name = telephonyManager.getNetworkOperatorName();
-        return name != null ? name : "";
-    }
-
-    public static String simStateLabel(Context context) {
-        TelephonyManager telephonyManager = context.getSystemService(TelephonyManager.class);
-        if (telephonyManager == null) return "Unavailable";
-        switch (telephonyManager.getSimState()) {
-            case TelephonyManager.SIM_STATE_READY:
-                return "Ready";
-            case TelephonyManager.SIM_STATE_ABSENT:
-                return "No SIM";
-            case TelephonyManager.SIM_STATE_PIN_REQUIRED:
-            case TelephonyManager.SIM_STATE_PUK_REQUIRED:
-                return "Locked";
-            default:
-                return "Unknown";
-        }
-    }
-
     private static boolean start(Context context, Intent intent) {
         try {
             context.startActivity(intent);

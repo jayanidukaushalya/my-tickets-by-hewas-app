@@ -161,7 +161,6 @@
     <string name="demo_section_sensors">Sensors</string>
     <string name="demo_section_telephony">Telephony</string>
     <string name="demo_section_storage">Data storage</string>
-    <string name="demo_api_idle">Sends a GET request to the events API using HttpURLConnection on a background thread.</string>
     <string name="demo_action_test_api">Test API</string>
     <string name="demo_action_send_notification">Send test notification</string>
     <string name="demo_action_remind_soon">Remind me in 10 seconds</string>

@@ -13,7 +13,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -35,17 +34,11 @@ import com.jayanidukaushalya.myticketsbyhewas.notification.ReminderScheduler;
 import com.jayanidukaushalya.myticketsbyhewas.sensor.ShakeDetector;
 import com.jayanidukaushalya.myticketsbyhewas.util.TelephonyUtils;
 
-import org.json.JSONException;
-import org.json.JSONObject;
 
-import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -133,11 +126,10 @@ public class DemoFragment extends Fragment implements SensorEventListener {
     private void testApi() {
         String url = BuildConfig.API_BASE_URL + "events?limit=1";
         binding.buttonTestApi.setEnabled(false);
-        binding.textApiResult.setText("Sending request...");
+        binding.textApiResult.setVisibility(View.VISIBLE);
+        binding.textApiResult.setText("Requesting " + url);
 
         executor.execute(() -> {
-            String thread = Thread.currentThread().getName();
-            long startedAt = SystemClock.elapsedRealtime();
             String result;
             HttpURLConnection connection = null;
             try {
@@ -148,17 +140,11 @@ public class DemoFragment extends Fragment implements SensorEventListener {
                 connection.setRequestProperty("Accept", "application/json");
 
                 int code = connection.getResponseCode();
-                InputStream stream = code >= 400 ? connection.getErrorStream() : connection.getInputStream();
-                String body = stream != null ? readFully(stream) : "";
-                long elapsed = SystemClock.elapsedRealtime() - startedAt;
-
                 String message = connection.getResponseMessage();
                 String status = message != null && !message.isEmpty() ? code + " " + message : String.valueOf(code);
-                result = String.format(Locale.US,
-                        "Status: HTTP %s\nTime: %d ms\nEvents: %s\nThread: %s",
-                        status, elapsed, eventTotal(body), thread);
+                result = "Status: HTTP " + status;
             } catch (IOException e) {
-                result = "Request failed: " + e.getMessage() + "\nThread: " + thread;
+                result = "Request failed: " + e.getMessage();
             } finally {
                 if (connection != null) connection.disconnect();
             }
@@ -170,24 +156,6 @@ public class DemoFragment extends Fragment implements SensorEventListener {
                 binding.buttonTestApi.setEnabled(true);
             });
         });
-    }
-
-    private static String readFully(InputStream stream) throws IOException {
-        StringBuilder builder = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(stream, StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) builder.append(line);
-        }
-        return builder.toString();
-    }
-
-    private static String eventTotal(String body) {
-        try {
-            return String.valueOf(new JSONObject(body).getJSONObject("data").getInt("total"));
-        } catch (JSONException e) {
-            return "-";
-        }
     }
 
     private void showNotificationStatus() {
@@ -279,15 +247,7 @@ public class DemoFragment extends Fragment implements SensorEventListener {
     }
 
     private void showTelephonyInfo() {
-        Context context = requireContext();
-        boolean canCall = TelephonyUtils.canUseTelephony(context);
-        String operator = TelephonyUtils.networkOperatorName(context);
-        binding.textTelephony.setText(String.format(Locale.US,
-                "Calls and SMS: %s\nSIM: %s\nOperator: %s",
-                canCall ? "Supported" : "Not supported",
-                TelephonyUtils.simStateLabel(context),
-                operator.isEmpty() ? "Unknown" : operator));
-        binding.buttonCallSupport.setEnabled(canCall);
+        binding.buttonCallSupport.setEnabled(TelephonyUtils.canUseTelephony(requireContext()));
     }
 
     private void loadStorageInfo() {
