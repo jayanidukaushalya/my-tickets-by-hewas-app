@@ -9,11 +9,12 @@ import java.util.TimeZone;
 
 /**
  * Utility for formatting ISO date/time strings from the API into display strings.
- * All ISO strings are treated as UTC (the API returns UTC timestamps).
+ * The API returns UTC timestamps; they are displayed in Sri Lanka time.
  */
 public final class EventScheduleFormatter {
 
     private static final TimeZone UTC = TimeZone.getTimeZone("UTC");
+    private static final TimeZone EVENT_TZ = TimeZone.getTimeZone("Asia/Colombo");
 
     private EventScheduleFormatter() {
     }
@@ -23,7 +24,7 @@ public final class EventScheduleFormatter {
         Date parsed = parseIso(isoDateTime);
         if (parsed == null) return isoDateTime != null ? isoDateTime : "";
         SimpleDateFormat fmt = new SimpleDateFormat("h:mm a", Locale.US);
-        fmt.setTimeZone(UTC);
+        fmt.setTimeZone(EVENT_TZ);
         return fmt.format(parsed);
     }
 
@@ -33,7 +34,7 @@ public final class EventScheduleFormatter {
         if (parsed == null) return isoDateTime != null ? isoDateTime : "";
         String pattern = includeYear ? "MMM d, yyyy" : "MMM d";
         SimpleDateFormat fmt = new SimpleDateFormat(pattern, Locale.US);
-        fmt.setTimeZone(UTC);
+        fmt.setTimeZone(EVENT_TZ);
         return fmt.format(parsed);
     }
 
@@ -73,8 +74,8 @@ public final class EventScheduleFormatter {
 
         SimpleDateFormat sameMonth = new SimpleDateFormat("MMM d", Locale.US);
         SimpleDateFormat withYear = new SimpleDateFormat("MMM d, yyyy", Locale.US);
-        sameMonth.setTimeZone(UTC);
-        withYear.setTimeZone(UTC);
+        sameMonth.setTimeZone(EVENT_TZ);
+        withYear.setTimeZone(EVENT_TZ);
 
         // Simple check: if years or months differ, just show Full -> Full
         // But the common case is Mar 25 - Mar 27, 2026
@@ -82,7 +83,7 @@ public final class EventScheduleFormatter {
     }
 
     @Nullable
-    private static Date parseIso(@Nullable String isoString) {
+    public static Date parseIso(@Nullable String isoString) {
         if (isoString == null || isoString.isEmpty()) return null;
         String[] formats = {
                 "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
