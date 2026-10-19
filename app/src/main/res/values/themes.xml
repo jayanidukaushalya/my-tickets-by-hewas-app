@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.MyTicketsByHewas" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/splash_background</item>
 
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/on_primary</item>
@@ -109,12 +110,5 @@
         <item name="android:layout_marginTop">@dimen/spacing_sm</item>
         <item name="android:textAllCaps">false</item>
         <item name="cornerRadius">12dp</item>
-    </style>
-
-    <style name="Theme.MyTicketsByHewas.Splash" parent="Theme.MyTicketsByHewas">
-        <item name="android:windowBackground">@color/splash_background</item>
-        <item name="android:statusBarColor">@color/splash_background</item>
-        <item name="android:navigationBarColor">@color/splash_background</item>
-        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/splash_background</item>
     </style>
 </resources>
