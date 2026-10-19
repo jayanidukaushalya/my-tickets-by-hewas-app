@@ -16,7 +16,6 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.android.material.snackbar.Snackbar;
-import com.google.gson.Gson;
 import com.jayanidukaushalya.myticketsbyhewas.R;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Customer;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.PurchaseResponse;
@@ -45,6 +44,7 @@ import lk.payhere.androidsdk.PHConstants;
 import lk.payhere.androidsdk.PHMainActivity;
 import lk.payhere.androidsdk.PHResponse;
 import lk.payhere.androidsdk.model.InitRequest;
+import lk.payhere.androidsdk.model.StatusResponse;
 
 public class CheckoutFragment extends Fragment {
 
@@ -53,7 +53,6 @@ public class CheckoutFragment extends Fragment {
     private FragmentCheckoutBinding binding;
     private PurchaseApiClient purchaseApiClient;
     private CustomerApiClient customerApiClient;
-    private final Gson gson = new Gson();
 
     /** Parsed list of all selected ticket types with quantities. */
     private final List<TicketItem> ticketItems = new ArrayList<>();
@@ -430,18 +429,22 @@ public class CheckoutFragment extends Fragment {
             return;
         }
 
-        String responseJson = gson.toJson(response);
-        String responseJsonUpper = responseJson.toUpperCase(Locale.US);
-        boolean paymentSuccess = responseJsonUpper.contains("SUCCESS")
-                || responseJsonUpper.contains("\"CODE\":1")
-                || responseJsonUpper.contains("\"CODE\":2");
+        Object responseData = response.getData();
+        StatusResponse paymentStatus = responseData instanceof StatusResponse
+                ? (StatusResponse) responseData
+                : null;
+        boolean paymentFailed = paymentStatus != null
+                && (paymentStatus.getStatusState() == StatusResponse.Status.FAILED
+                || paymentStatus.getStatusState() == StatusResponse.Status.CANCELED);
 
-        if (!paymentSuccess) {
+        if (!response.isSuccess() || paymentFailed) {
             setLoading(false);
-            String errorMsg = "Payment was not completed";
-            Object responseData = response.getData();
-            if (responseData != null && !responseData.toString().isEmpty()) {
-                errorMsg = responseData.toString();
+            String errorMsg = response.getStatus() == PHResponse.STATUS_ERROR_CANCELED
+                    ? "Payment cancelled"
+                    : "Payment was not completed";
+            if (paymentStatus != null && paymentStatus.getMessage() != null
+                    && !paymentStatus.getMessage().isEmpty()) {
+                errorMsg = paymentStatus.getMessage();
             }
             showErrorSnackbar(errorMsg);
             return;
