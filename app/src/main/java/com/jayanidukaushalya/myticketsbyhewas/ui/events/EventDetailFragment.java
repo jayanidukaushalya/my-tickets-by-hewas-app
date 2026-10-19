@@ -283,6 +283,7 @@ public class EventDetailFragment extends Fragment implements OnMapReadyCallback 
         args.putString("eventImageUrl", currentEvent.getImage());
         args.putString("eventDateTime", selection.getString("eventDateTime", ""));
         args.putString("eventVenue", selection.getString("eventVenue", ""));
+        args.putString("eventStartTime", selection.getString("eventStartTime", ""));
         
         NavHostFragment.findNavController(this).navigate(
                 R.id.action_event_detail_to_checkout,

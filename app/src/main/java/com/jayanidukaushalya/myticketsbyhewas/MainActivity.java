@@ -1,26 +1,42 @@
 package com.jayanidukaushalya.myticketsbyhewas;
 
-import android.os.Bundle;
-import android.view.View;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.navigation.NavController;
-import androidx.navigation.fragment.NavHostFragment;
-import androidx.navigation.ui.NavigationUI;
-
+import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
+import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.ui.NavigationUI;
 
 import com.jayanidukaushalya.myticketsbyhewas.databinding.ActivityMainBinding;
+import com.jayanidukaushalya.myticketsbyhewas.notification.NotificationHelper;
 
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
+    @Nullable private NavController navController;
+    @Nullable private ConnectivityManager connectivityManager;
+    @Nullable private ConnectivityManager.NetworkCallback networkCallback;
+
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,13 +45,27 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         setupNavigation();
         setupNetworkMonitoring();
+
+        NotificationHelper.createChannels(this);
+        requestNotificationPermission();
+
+        if (savedInstanceState == null) {
+            openTicketFromNotification(getIntent());
+        }
+    }
+
+    @Override
+    protected void onNewIntent(@NonNull Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        openTicketFromNotification(intent);
     }
 
     private void setupNavigation() {
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host_fragment);
         if (navHostFragment == null) return;
-        NavController navController = navHostFragment.getNavController();
+        navController = navHostFragment.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNavigation, navController);
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
             boolean isTopLevel = destination.getId() == R.id.nav_events
@@ -45,43 +75,64 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
+    }
+
+    private void openTicketFromNotification(@Nullable Intent intent) {
+        if (intent == null || navController == null) return;
+        String ticketId = intent.getStringExtra(NotificationHelper.EXTRA_TICKET_ID);
+        if (ticketId == null) return;
+        intent.removeExtra(NotificationHelper.EXTRA_TICKET_ID);
+
+        Bundle args = new Bundle();
+        args.putString("ticketId", ticketId);
+        navController.navigate(R.id.nav_ticket_detail, args);
+    }
+
     private void setupNetworkMonitoring() {
-        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         if (connectivityManager == null) return;
 
         NetworkRequest networkRequest = new NetworkRequest.Builder()
                 .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
                 .build();
 
-        connectivityManager.registerNetworkCallback(networkRequest, new ConnectivityManager.NetworkCallback() {
+        networkCallback = new ConnectivityManager.NetworkCallback() {
             @Override
-            public void onAvailable(Network network) {
+            public void onAvailable(@NonNull Network network) {
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    if (binding != null && binding.globalOfflineAlert != null) {
+                    if (binding != null) {
                         binding.globalOfflineAlert.setVisibility(View.GONE);
                     }
                 });
             }
 
             @Override
-            public void onLost(Network network) {
+            public void onLost(@NonNull Network network) {
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    if (binding != null && binding.globalOfflineAlert != null) {
+                    if (binding != null) {
                         binding.globalOfflineAlert.setVisibility(View.VISIBLE);
                     }
                 });
             }
-        });
-        
-        // Check initial state
-        Network currentNetwork = connectivityManager.getActiveNetwork();
-        if (currentNetwork == null) {
+        };
+        connectivityManager.registerNetworkCallback(networkRequest, networkCallback);
+
+        if (connectivityManager.getActiveNetwork() == null) {
             binding.globalOfflineAlert.setVisibility(View.VISIBLE);
         }
     }
 
     @Override
     protected void onDestroy() {
+        if (connectivityManager != null && networkCallback != null) {
+            connectivityManager.unregisterNetworkCallback(networkCallback);
+        }
         super.onDestroy();
         binding = null;
     }
