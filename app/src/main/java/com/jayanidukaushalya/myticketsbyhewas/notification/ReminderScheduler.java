@@ -90,6 +90,10 @@ public final class ReminderScheduler {
         return alarmManager != null && alarmManager.canScheduleExactAlarms();
     }
 
+    public static int pendingCount(Context context) {
+        return prefs(context).getAll().size();
+    }
+
     /** Called after a reboot, when Android has cleared all alarms. */
     static void rescheduleAll(Context context) {
         long now = System.currentTimeMillis();

@@ -66,6 +66,13 @@
             app:exitAnim="@anim/slide_out_left"
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_profile_to_demo"
+            app:destination="@id/nav_demo"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
 
     <fragment
@@ -119,5 +126,11 @@
             app:argType="string"
             android:defaultValue="" />
     </fragment>
+
+    <fragment
+        android:id="@+id/nav_demo"
+        android:name="com.jayanidukaushalya.myticketsbyhewas.ui.demo.DemoFragment"
+        android:label="@string/title_demo"
+        tools:layout="@layout/fragment_demo" />
 
 </navigation>
