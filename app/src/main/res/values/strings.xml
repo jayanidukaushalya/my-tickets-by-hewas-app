@@ -157,7 +157,7 @@
     <string name="title_demo">Feature demo</string>
     <string name="action_feature_demo">Feature demo</string>
     <string name="demo_section_network">Network (HTTP)</string>
-    <string name="demo_section_notifications">Notifications and receivers</string>
+    <string name="demo_section_notifications">Notifications</string>
     <string name="demo_section_sensors">Sensors</string>
     <string name="demo_section_telephony">Telephony</string>
     <string name="demo_section_storage">Data storage</string>
@@ -168,8 +168,8 @@
     <string name="demo_action_allow_exact_alarms">Allow exact alarms</string>
     <string name="demo_shake_hint">Shake the phone to test shake detection.</string>
     <string name="demo_action_refresh">Refresh</string>
-    <string name="demo_reminder_title">Demo reminder</string>
-    <string name="demo_reminder_text">This reminder was scheduled with AlarmManager and delivered by ReminderReceiver.</string>
+    <string name="demo_reminder_title">Event reminder</string>
+    <string name="demo_reminder_text">This is a test reminder.</string>
     <string name="demo_test_notification_title">Test notification</string>
-    <string name="demo_test_notification_text">Notifications are working.</string>
+    <string name="demo_test_notification_text">This is a test notification.</string>
 </resources>

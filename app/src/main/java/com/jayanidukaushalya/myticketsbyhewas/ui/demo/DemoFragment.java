@@ -125,23 +125,15 @@ public class DemoFragment extends Fragment implements SensorEventListener {
         ConnectivityManager cm = requireContext().getSystemService(ConnectivityManager.class);
         NetworkCapabilities caps = cm != null ? cm.getNetworkCapabilities(cm.getActiveNetwork()) : null;
 
-        String status;
-        if (caps == null) {
-            status = "Connection: Offline";
-        } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
-            status = "Connection: Online via Wi-Fi";
-        } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
-            status = "Connection: Online via mobile data";
-        } else {
-            status = "Connection: Online";
-        }
-        binding.textConnectionStatus.setText(status + "\nServer: " + BuildConfig.API_BASE_URL);
+        String status = caps != null ? "Online" : "Offline";
+        binding.textConnectionStatus.setText(
+                "Connection: " + status + "\nServer: " + BuildConfig.API_BASE_URL);
     }
 
     private void testApi() {
         String url = BuildConfig.API_BASE_URL + "events?limit=1";
         binding.buttonTestApi.setEnabled(false);
-        binding.textApiResult.setText("Requesting " + url + "\nUI thread: " + Thread.currentThread().getName());
+        binding.textApiResult.setText("Sending request...");
 
         executor.execute(() -> {
             String thread = Thread.currentThread().getName();
@@ -163,10 +155,10 @@ public class DemoFragment extends Fragment implements SensorEventListener {
                 String message = connection.getResponseMessage();
                 String status = message != null && !message.isEmpty() ? code + " " + message : String.valueOf(code);
                 result = String.format(Locale.US,
-                        "GET %s\nResponse: HTTP %s in %d ms\nEvents on server: %s\nRan on thread: %s",
-                        url, status, elapsed, eventTotal(body), thread);
+                        "Status: HTTP %s\nTime: %d ms\nEvents: %s\nThread: %s",
+                        status, elapsed, eventTotal(body), thread);
             } catch (IOException e) {
-                result = "Request failed: " + e.getMessage() + "\nRan on thread: " + thread;
+                result = "Request failed: " + e.getMessage() + "\nThread: " + thread;
             } finally {
                 if (connection != null) connection.disconnect();
             }
@@ -201,19 +193,19 @@ public class DemoFragment extends Fragment implements SensorEventListener {
     private void showNotificationStatus() {
         Context context = requireContext();
         boolean exactAllowed = ReminderScheduler.canScheduleExactAlarms(context);
-        binding.textNotificationStatus.setText(String.format(Locale.US,
-                "Notifications: %s\nExact alarms: %s\nPending reminders: %d",
-                NotificationHelper.canPostNotifications(context) ? "Allowed" : "Blocked",
-                exactAllowed ? "Allowed" : "Not allowed (reminders may arrive late)",
-                ReminderScheduler.pendingCount(context)));
+        StringBuilder status = new StringBuilder()
+                .append("Notifications: ")
+                .append(NotificationHelper.canPostNotifications(context) ? "Allowed" : "Off");
+        if (!exactAllowed) status.append("\nExact alarms: Not allowed");
+        status.append("\nPending reminders: ").append(ReminderScheduler.pendingCount(context));
+        binding.textNotificationStatus.setText(status);
         binding.buttonAllowExactAlarms.setVisibility(exactAllowed ? View.GONE : View.VISIBLE);
     }
 
     private void sendTestNotification() {
         Context context = requireContext();
         if (!NotificationHelper.canPostNotifications(context)) {
-            Snackbar.make(binding.getRoot(), "Notifications are blocked. Allow them in Settings.",
-                    Snackbar.LENGTH_LONG).show();
+            Snackbar.make(binding.getRoot(), "Notifications are turned off", Snackbar.LENGTH_LONG).show();
             return;
         }
         NotificationHelper.showEventReminder(context, 1001,
@@ -230,8 +222,7 @@ public class DemoFragment extends Fragment implements SensorEventListener {
                 null, triggerAt, triggerAt + ReminderScheduler.EVENT_LEAD_TIME_MS);
 
         String time = new SimpleDateFormat("h:mm:ss a", Locale.US).format(new Date(triggerAt));
-        Snackbar.make(binding.getRoot(), "Reminder scheduled for " + time + ". You can close the app.",
-                Snackbar.LENGTH_LONG).show();
+        Snackbar.make(binding.getRoot(), "Reminder set for " + time, Snackbar.LENGTH_LONG).show();
         showNotificationStatus();
     }
 
@@ -292,8 +283,8 @@ public class DemoFragment extends Fragment implements SensorEventListener {
         boolean canCall = TelephonyUtils.canUseTelephony(context);
         String operator = TelephonyUtils.networkOperatorName(context);
         binding.textTelephony.setText(String.format(Locale.US,
-                "Calls and SMS: %s\nSIM: %s\nNetwork operator: %s",
-                canCall ? "Supported" : "Not supported on this device",
+                "Calls and SMS: %s\nSIM: %s\nOperator: %s",
+                canCall ? "Supported" : "Not supported",
                 TelephonyUtils.simStateLabel(context),
                 operator.isEmpty() ? "Unknown" : operator));
         binding.buttonCallSupport.setEnabled(canCall);
@@ -313,14 +304,19 @@ public class DemoFragment extends Fragment implements SensorEventListener {
             }
 
             String text = String.format(Locale.US,
-                    "SharedPreferences: %d scheduled reminder(s)\n"
-                            + "SQLite (Room, mytickets.db): %d cached ticket(s)\n"
-                            + "Internal storage (files/ticket_qr): %d QR image(s), %.1f KB",
-                    reminders, tickets, qrCount, qrBytes / 1024f);
+                    "Shared Preferences: %s\nSQLite: %s\nInternal storage: %s (%.1f KB)",
+                    plural(reminders, "reminder"),
+                    plural(tickets, "ticket"),
+                    plural(qrCount, "QR image"),
+                    qrBytes / 1024f);
 
             mainHandler.post(() -> {
                 if (binding != null) binding.textStorage.setText(text);
             });
         });
+    }
+
+    private static String plural(int count, String noun) {
+        return count + " " + noun + (count == 1 ? "" : "s");
     }
 }
