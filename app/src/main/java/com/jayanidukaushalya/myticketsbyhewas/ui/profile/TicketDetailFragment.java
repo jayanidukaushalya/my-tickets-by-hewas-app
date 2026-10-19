@@ -20,12 +20,14 @@ import com.jayanidukaushalya.myticketsbyhewas.data.model.Ticket;
 import com.jayanidukaushalya.myticketsbyhewas.util.QrCodeUtils;
 import com.jayanidukaushalya.myticketsbyhewas.util.TelephonyUtils;
 import com.jayanidukaushalya.myticketsbyhewas.databinding.FragmentTicketDetailBinding;
+import com.jayanidukaushalya.myticketsbyhewas.sensor.LightBrightnessController;
 import com.jayanidukaushalya.myticketsbyhewas.viewmodel.ProfileViewModel;
 
 public class TicketDetailFragment extends Fragment {
 
     private FragmentTicketDetailBinding binding;
     private ProfileViewModel viewModel;
+    private LightBrightnessController brightnessController;
 
     @Nullable
     @Override
@@ -41,6 +43,7 @@ public class TicketDetailFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         // Share the same ViewModel instance as ProfileFragment so the cache is warm.
         viewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
+        brightnessController = new LightBrightnessController(requireActivity().getWindow());
 
         binding.toolbar.setNavigationOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigateUp());
@@ -246,6 +249,18 @@ public class TicketDetailFragment extends Fragment {
         binding.textTicketStatus.setTextColor(
                 ContextCompat.getColor(requireContext(), textColorRes));
         binding.textTicketStatus.setText(statusLabel);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        brightnessController.start();
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        brightnessController.stop();
     }
 
     @Override

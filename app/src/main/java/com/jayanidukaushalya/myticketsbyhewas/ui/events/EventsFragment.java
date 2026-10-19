@@ -23,9 +23,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.chip.Chip;
+import com.google.android.material.snackbar.Snackbar;
 import com.jayanidukaushalya.myticketsbyhewas.R;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Event;
 import com.jayanidukaushalya.myticketsbyhewas.databinding.FragmentEventsBinding;
+import com.jayanidukaushalya.myticketsbyhewas.sensor.ShakeDetector;
 import com.jayanidukaushalya.myticketsbyhewas.viewmodel.EventViewModel;
 
 import java.util.List;
@@ -41,6 +43,7 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
     private final Handler searchHandler = new Handler(Looper.getMainLooper());
     private Runnable searchDebounceRunnable;
     private String activeScheduleType;
+    private ShakeDetector shakeDetector;
 
     @Nullable
     @Override
@@ -65,6 +68,8 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
         binding.buttonRetry.setOnClickListener(v -> viewModel.refresh());
         binding.buttonRetryError.setOnClickListener(v -> viewModel.refresh());
         binding.buttonDateRange.setOnClickListener(v -> showDateRangePicker());
+
+        shakeDetector = new ShakeDetector(requireContext(), this::onShake);
 
         viewModel.refresh();
     }
@@ -315,6 +320,25 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
         Bundle args = new Bundle();
         args.putString("eventId", eventId);
         nav.navigate(R.id.action_events_to_event_detail, args);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        shakeDetector.start();
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        shakeDetector.stop();
+    }
+
+    private void onShake() {
+        if (binding == null) return;
+        binding.swipeRefresh.setRefreshing(true);
+        viewModel.refresh();
+        Snackbar.make(binding.getRoot(), R.string.message_shake_refresh, Snackbar.LENGTH_SHORT).show();
     }
 
     @Override
