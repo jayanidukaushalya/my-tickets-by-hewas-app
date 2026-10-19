@@ -51,6 +51,15 @@ public class ProfileFragment extends Fragment {
         observeViewModel();
         binding.buttonSignIn.setOnClickListener(v -> openAuthActivity());
         binding.buttonSignOut.setOnClickListener(v -> viewModel.signOut());
+
+        binding.toolbar.inflateMenu(R.menu.menu_profile);
+        binding.toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_feature_demo) {
+                NavHostFragment.findNavController(this).navigate(R.id.action_profile_to_demo);
+                return true;
+            }
+            return false;
+        });
         binding.buttonBrowseEvents.setOnClickListener(v -> {
             BottomNavigationView bottomNav = requireActivity().findViewById(R.id.bottom_navigation);
             if (bottomNav != null) {

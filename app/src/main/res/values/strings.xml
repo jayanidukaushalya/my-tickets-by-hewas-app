@@ -164,4 +164,23 @@
     <string name="error_no_dialer">No phone app found on this device</string>
     <string name="error_no_sms_app">No messaging app found on this device</string>
     <string name="message_shake_refresh">Shake detected, refreshing events</string>
+
+    <string name="title_demo">Feature demo</string>
+    <string name="action_feature_demo">Feature demo</string>
+    <string name="demo_section_network">Network (HTTP)</string>
+    <string name="demo_section_notifications">Notifications and receivers</string>
+    <string name="demo_section_sensors">Sensors</string>
+    <string name="demo_section_telephony">Telephony</string>
+    <string name="demo_section_storage">Data storage</string>
+    <string name="demo_api_idle">Sends a GET request to the events API using HttpURLConnection on a background thread.</string>
+    <string name="demo_action_test_api">Test API</string>
+    <string name="demo_action_send_notification">Send test notification</string>
+    <string name="demo_action_remind_soon">Remind me in 10 seconds</string>
+    <string name="demo_action_allow_exact_alarms">Allow exact alarms</string>
+    <string name="demo_shake_hint">Shake the phone to test shake detection.</string>
+    <string name="demo_action_refresh">Refresh</string>
+    <string name="demo_reminder_title">Demo reminder</string>
+    <string name="demo_reminder_text">This reminder was scheduled with AlarmManager and delivered by ReminderReceiver.</string>
+    <string name="demo_test_notification_title">Test notification</string>
+    <string name="demo_test_notification_text">Notifications are working.</string>
 </resources>

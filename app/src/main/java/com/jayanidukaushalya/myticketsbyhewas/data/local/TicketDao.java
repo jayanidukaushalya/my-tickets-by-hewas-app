@@ -23,6 +23,9 @@ public interface TicketDao {
     TicketEntity getTicketById(String ticketId);
 
     /** Remove all cached tickets for a user (used on sign-out). */
+    @Query("SELECT COUNT(*) FROM tickets")
+    int countTickets();
+
     @Query("DELETE FROM tickets WHERE userId = :userId")
     void deleteTicketsForUser(String userId);
 
