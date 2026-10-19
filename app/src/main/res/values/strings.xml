@@ -1,3 +1,175 @@
 <resources>
     <string name="app_name">My Tickets by Hewas</string>
+
+    <string name="nav_events">Events</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_admin">Admin</string>
+
+    <string name="title_events">Events</string>
+    <string name="label_upcoming_events">Upcoming Events</string>
+    <string name="label_no_events">No events available right now.\nCheck back soon!</string>
+    <string name="label_loading_events">Loading events…</string>
+    <string name="action_retry">Retry</string>
+    <string name="hint_search_events">Search events…</string>
+    <string name="hint_date_range">Filter by date</string>
+    <string name="title_select_date_range">Select Date Range</string>
+
+    <string name="filter_conference">Conference</string>
+    <string name="filter_festival">Festival</string>
+    <string name="filter_concert">Concert</string>
+    <string name="filter_sport">Sport</string>
+    <string name="filter_exhibition">Exhibition</string>
+    <string name="filter_single_day">Single Day</string>
+    <string name="filter_multi_day">Multi Day</string>
+
+    <string name="title_event_detail">Event Details</string>
+    <string name="label_date_time">Date &amp; Time</string>
+    <string name="label_venue">Venue</string>
+    <string name="label_description">About</string>
+    <string name="label_tickets_available">Tickets Available</string>
+    <string name="action_buy_tickets">Book Tickets</string>
+    <string name="label_venue_map">Venue on Map</string>
+    <string name="action_open_in_maps">Open in Google Maps</string>
+    <string name="label_free">Free</string>
+    <string name="format_price">LKR %.2f</string>
+    <string name="label_onwards">onwards</string>
+
+    <string name="label_select_date">Select Date</string>
+    <string name="label_select_time_slot">Select Time Slot</string>
+    <string name="label_select_tickets">Select Tickets</string>
+    <string name="label_total">Total</string>
+    <string name="label_total_lkr_zero">LKR 0</string>
+    <string name="action_confirm_booking">Confirm Booking</string>
+    <string name="label_free_ticket">Free</string>
+    <string name="label_available_qty">%d available</string>
+    <string name="label_no_tickets_selected">Please select at least one ticket.</string>
+    <string name="label_payment_coming_soon">Payment integration coming soon!</string>
+    <string name="title_checkout">Checkout</string>
+    <string name="title_secure_checkout">Secure Checkout</string>
+    <string name="label_order_summary">Order Summary</string>
+    <string name="label_order_details">Order details</string>
+    <string name="label_contact_details">Contact details</string>
+    <string name="label_checkout_qty">Quantity: %1$d</string>
+    <string name="label_unit_price">Unit Price</string>
+    <string name="label_subtotal">Subtotal</string>
+    <string name="label_payment_info">Payment Information</string>
+    <string name="label_secure_checkout_notice">Secure checkout via PayHere</string>
+    <string name="label_secure_checkout_desc">Your transaction is encrypted and secure. We do not store your payment card details.</string>
+    <string name="action_pay_now">Pay Now</string>
+    <string name="action_pay_total">Pay %s Now</string>
+
+    <string name="title_profile">Profile</string>
+    <string name="label_sign_in_prompt">Sign in to view your purchase history and manage your tickets.</string>
+    <string name="action_sign_in">Sign In</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="label_my_tickets">My Tickets</string>
+    <string name="label_offline_tickets_note">Your tickets are available on offline mode.</string>
+    <string name="label_no_tickets">You haven\'t purchased any tickets yet.</string>
+    <string name="label_browse_events">Browse Events</string>
+    <string name="label_profile_account">Account</string>
+    <string name="label_profile_placeholder_name">User</string>
+    <string name="action_edit_profile">Edit</string>
+    <string name="title_edit_profile">Edit name</string>
+    <string name="hint_first_name">First name</string>
+    <string name="hint_last_name">Last name</string>
+    <string name="hint_phone">Phone number</string>
+    <string name="action_save_profile">Save</string>
+    <string name="label_profile_updated">Profile updated</string>
+
+    <string name="title_sign_in">Sign In</string>
+    <string name="hint_email">Email address</string>
+    <string name="hint_password">Password</string>
+    <string name="action_login">Login</string>
+    <string name="action_register">Create Account</string>
+    <string name="label_forgot_password">Forgot Password?</string>
+    <string name="label_no_account">Don\'t have an account?</string>
+    <string name="label_already_account">Already have an account?</string>
+    <string name="error_invalid_email">Please enter a valid email address.</string>
+    <string name="error_phone_required">Please enter a valid phone number.</string>
+    <string name="error_password_too_short">Password must be at least 6 characters.</string>
+    <string name="error_login_failed">Login failed. Please check your credentials.</string>
+    <string name="action_continue_google">Continue with Google</string>
+    <string name="label_divider_or">OR</string>
+
+    <string name="title_admin">Admin — Ticket Check</string>
+    <string name="title_admin_login">Admin Login</string>
+    <string name="title_admin_events">Select Event</string>
+    <string name="label_admin_description">Scan or enter a ticket ID to validate entry.</string>
+    <string name="label_no_active_events">No active events right now.</string>
+    <string name="action_logout">Logout</string>
+    <string name="hint_ticket_id">Enter Ticket ID</string>
+    <string name="action_validate">Validate Ticket</string>
+    <string name="action_scan_qr">Scan QR Code</string>
+
+    <string name="label_awaiting_scan">Awaiting ticket scan or ID…</string>
+
+    <string name="label_ticket_status_valid">Valid</string>
+    <string name="label_ticket_status_used">Used</string>
+    <string name="label_ticket_status_expired">Expired</string>
+    <string name="label_purchased_on">Purchased: %s</string>
+    <string name="label_qr_code">Ticket QR Code</string>
+    <string name="label_purchase_summary">Purchase Summary</string>
+    <string name="label_purchase_date">Purchase Date</string>
+    <string name="label_total_paid">Total Paid</string>
+    <string name="action_view_original_event">View Original Event</string>
+    <string name="title_ticket_details">Ticket Details</string>
+
+    <string name="title_admin_scanner">Scan Tickets</string>
+    <string name="label_scan_instruction">Point camera at a ticket QR code</string>
+    <string name="label_total_sold">Total Sold</string>
+    <string name="label_total_scanned">Scanned</string>
+    <string name="label_scanning_stats">Scanning Stats</string>
+    <string name="label_scanner_valid">Valid — ticket activated</string>
+    <string name="label_scanner_used">Already scanned</string>
+    <string name="label_scanner_expired">Ticket expired</string>
+    <string name="label_scanner_not_found">Ticket not found</string>
+    <string name="label_scan_result_for">%s — %s</string>
+    <string name="action_scan_again">Scan Next</string>
+    <string name="label_permission_required">Camera permission is required to scan QR codes</string>
+    <string name="action_grant_permission">Grant Permission</string>
+
+    <string name="label_error">Something went wrong. Please try again.</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="content_desc_event_image">Event banner image</string>
+    <string name="content_desc_profile_photo">Profile photo</string>
+
+    <string name="notification_channel_purchases">Purchases</string>
+    <string name="notification_channel_purchases_desc">Confirmation when your tickets are purchased</string>
+    <string name="notification_channel_reminders">Event reminders</string>
+    <string name="notification_channel_reminders_desc">Reminders before your events start</string>
+    <string name="notification_purchase_title">Tickets confirmed</string>
+    <plurals name="notification_purchase_text">
+        <item quantity="one">%1$d ticket for %2$s is ready. Tap to view your QR code.</item>
+        <item quantity="other">%1$d tickets for %2$s are ready. Tap to view your QR code.</item>
+    </plurals>
+    <string name="notification_reminder_title">Your event starts in 1 hour</string>
+    <string name="notification_reminder_text">%1$s starts at %2$s. Have your ticket QR code ready at the entrance.</string>
+
+    <string name="support_phone_number" translatable="false">+94 11 234 5678</string>
+    <string name="action_call_support">Call support</string>
+    <string name="action_sms_ticket">SMS ticket</string>
+    <string name="sms_ticket_body">My Tickets by Hewas\n%1$s\n%2$s\n%3$s\nTicket ID: %4$s</string>
+    <string name="error_no_dialer">No phone app found on this device</string>
+    <string name="error_no_sms_app">No messaging app found on this device</string>
+    <string name="message_shake_refresh">Shake detected, refreshing events</string>
+
+    <string name="title_demo">Feature demo</string>
+    <string name="action_feature_demo">Feature demo</string>
+    <string name="demo_section_network">Network (HTTP)</string>
+    <string name="demo_section_notifications">Notifications and receivers</string>
+    <string name="demo_section_sensors">Sensors</string>
+    <string name="demo_section_telephony">Telephony</string>
+    <string name="demo_section_storage">Data storage</string>
+    <string name="demo_api_idle">Sends a GET request to the events API using HttpURLConnection on a background thread.</string>
+    <string name="demo_action_test_api">Test API</string>
+    <string name="demo_action_send_notification">Send test notification</string>
+    <string name="demo_action_remind_soon">Remind me in 10 seconds</string>
+    <string name="demo_action_allow_exact_alarms">Allow exact alarms</string>
+    <string name="demo_shake_hint">Shake the phone to test shake detection.</string>
+    <string name="demo_action_refresh">Refresh</string>
+    <string name="demo_reminder_title">Demo reminder</string>
+    <string name="demo_reminder_text">This reminder was scheduled with AlarmManager and delivered by ReminderReceiver.</string>
+    <string name="demo_test_notification_title">Test notification</string>
+    <string name="demo_test_notification_text">Notifications are working.</string>
 </resources>
