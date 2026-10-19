@@ -141,6 +141,10 @@
                     android:orientation="vertical"
                     android:padding="@dimen/spacing_md">
 
+                    <TextView
+                        android:id="@+id/text_support_line"
+                        style="@style/DemoStatusText" />
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_call_support"
                         style="@style/DemoButton.Outlined"

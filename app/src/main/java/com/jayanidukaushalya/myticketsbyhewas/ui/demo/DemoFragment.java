@@ -247,6 +247,8 @@ public class DemoFragment extends Fragment implements SensorEventListener {
     }
 
     private void showTelephonyInfo() {
+        binding.textSupportLine.setText(getString(R.string.demo_support_line,
+                getString(R.string.support_phone_number)));
         binding.buttonCallSupport.setEnabled(TelephonyUtils.canUseTelephony(requireContext()));
     }
 

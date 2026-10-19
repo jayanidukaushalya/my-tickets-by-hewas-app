@@ -171,4 +171,5 @@
     <string name="demo_reminder_text">This is a test reminder.</string>
     <string name="demo_test_notification_title">Test notification</string>
     <string name="demo_test_notification_text">This is a test notification.</string>
+    <string name="demo_support_line">Support line: %1$s</string>
 </resources>
