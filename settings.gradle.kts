@@ -23,5 +23,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "My Tickets by Hewas"
+rootProject.name = "M-Tickets by Hewas"
 include(":app")

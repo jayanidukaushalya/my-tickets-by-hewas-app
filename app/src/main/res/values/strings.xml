@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">My Tickets by Hewas</string>
+    <string name="app_name">M-Tickets by Hewas</string>
 
     <string name="nav_events">Events</string>
     <string name="nav_profile">Profile</string>
@@ -149,7 +149,7 @@
     <string name="support_phone_number" translatable="false">+94 11 234 5678</string>
     <string name="action_call_support">Call support</string>
     <string name="action_sms_ticket">SMS ticket</string>
-    <string name="sms_ticket_body">My Tickets by Hewas\n%1$s\n%2$s\n%3$s\nTicket ID: %4$s</string>
+    <string name="sms_ticket_body">M-Tickets by Hewas\n%1$s\n%2$s\n%3$s\nTicket ID: %4$s</string>
     <string name="error_no_dialer">No phone app found on this device</string>
     <string name="error_no_sms_app">No messaging app found on this device</string>
     <string name="message_shake_refresh">Shake detected, refreshing events</string>
