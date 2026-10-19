@@ -62,12 +62,8 @@ public class Event {
         List<String> unique = new java.util.ArrayList<>();
         if (eventDates == null) return unique;
         for (EventDate d : eventDates) {
-            String dateOnly = d.getDate();
-            if (dateOnly != null) {
-                // Strip time if API returns full ISO for the date field
-                if (dateOnly.contains("T")) dateOnly = dateOnly.split("T")[0];
-                if (!unique.contains(dateOnly)) unique.add(dateOnly);
-            }
+            String date = d.getDate();
+            if (date != null && !unique.contains(date)) unique.add(date);
         }
         return unique;
     }
