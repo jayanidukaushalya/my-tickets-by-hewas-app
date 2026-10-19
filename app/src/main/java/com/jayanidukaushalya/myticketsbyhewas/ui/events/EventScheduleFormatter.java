@@ -11,7 +11,7 @@ import java.util.TimeZone;
  * Utility for formatting ISO date/time strings from the API into display strings.
  * All ISO strings are treated as UTC (the API returns UTC timestamps).
  */
-final class EventScheduleFormatter {
+public final class EventScheduleFormatter {
 
     private static final TimeZone UTC = TimeZone.getTimeZone("UTC");
 
@@ -54,7 +54,7 @@ final class EventScheduleFormatter {
      * For single-day events: "Mar 25, 2026 • 10:00 AM"
      * For multi-day: "Mar 25 – Mar 27, 2026 • 10:00 AM"
      */
-    static String formatDateTimeDisplay(@Nullable String isoDate, @Nullable String isoEndDate, @Nullable String isoStartTime) {
+    public static String formatDateTimeDisplay(@Nullable String isoDate, @Nullable String isoEndDate, @Nullable String isoStartTime) {
         if (isoDate == null && isoStartTime == null) return "";
         String datePart;
         if (isoEndDate != null && !isoEndDate.equals(isoDate)) {

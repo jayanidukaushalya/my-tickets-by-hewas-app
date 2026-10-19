@@ -100,14 +100,15 @@
 
     <!-- Admin screen -->
     <string name="title_admin">Admin — Ticket Check</string>
+    <string name="title_admin_login">Admin Login</string>
+    <string name="title_admin_events">Select Event</string>
     <string name="label_admin_description">Scan or enter a ticket ID to validate entry.</string>
+    <string name="label_no_active_events">No active events right now.</string>
+    <string name="action_logout">Logout</string>
     <string name="hint_ticket_id">Enter Ticket ID</string>
     <string name="action_validate">Validate Ticket</string>
     <string name="action_scan_qr">Scan QR Code</string>
-    <string name="label_ticket_valid">✓ Valid — Entry Permitted</string>
-    <string name="label_ticket_used">✗ Already Used</string>
-    <string name="label_ticket_expired">✗ Ticket Expired</string>
-    <string name="label_ticket_not_found">Ticket not found</string>
+
     <string name="label_awaiting_scan">Awaiting ticket scan or ID…</string>
 
     <!-- Ticket item -->
@@ -121,6 +122,21 @@
     <string name="label_total_paid">Total Paid</string>
     <string name="action_view_original_event">View Original Event</string>
     <string name="title_ticket_details">Ticket Details</string>
+
+    <!-- Admin Scanner -->
+    <string name="title_admin_scanner">Scan Tickets</string>
+    <string name="label_scan_instruction">Point camera at a ticket QR code</string>
+    <string name="label_total_sold">Total Sold</string>
+    <string name="label_total_scanned">Scanned</string>
+    <string name="label_scanning_stats">Scanning Stats</string>
+    <string name="label_scanner_valid">Valid — ticket activated</string>
+    <string name="label_scanner_used">Already scanned</string>
+    <string name="label_scanner_expired">Ticket expired</string>
+    <string name="label_scanner_not_found">Ticket not found</string>
+    <string name="label_scan_result_for">%s — %s</string>
+    <string name="action_scan_again">Scan Next</string>
+    <string name="label_permission_required">Camera permission is required to scan QR codes</string>
+    <string name="action_grant_permission">Grant Permission</string>
 
     <!-- Generic -->
     <string name="label_error">Something went wrong. Please try again.</string>

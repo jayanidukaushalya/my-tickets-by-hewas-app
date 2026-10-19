@@ -2,10 +2,13 @@ package com.jayanidukaushalya.myticketsbyhewas.data.remote;
 
 import com.jayanidukaushalya.myticketsbyhewas.data.model.ApiListData;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.ApiResponse;
+import com.jayanidukaushalya.myticketsbyhewas.data.model.AdminSignInRequest;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Event;
+import com.jayanidukaushalya.myticketsbyhewas.data.model.EventStats;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.PurchaseRequest;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Ticket;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
@@ -45,10 +48,23 @@ public interface ApiService {
     @GET("events/{id}")
     Call<ApiResponse<Event>> getEventById(@Path("id") String eventId);
 
-    @GET("tickets/validate/{ticketId}")
+    @GET("admin/tickets/validate/{ticketId}")
     Call<Ticket> validateTicket(
             @Path("ticketId") String ticketId,
             @Header("Authorization") String authToken
+    );
+
+    @GET("admin/events/{eventId}/stats")
+    Call<ApiResponse<EventStats>> getEventStats(
+            @Path("eventId") String eventId,
+            @Header("Authorization") String authToken
+    );
+
+    @POST("auth/sign-in/email")
+    Call<ResponseBody> signInAdminEmail(
+            @Body AdminSignInRequest request,
+            @Header("Origin") String origin,
+            @Header("Referer") String referer
     );
 
     @GET("tickets/purchase")
