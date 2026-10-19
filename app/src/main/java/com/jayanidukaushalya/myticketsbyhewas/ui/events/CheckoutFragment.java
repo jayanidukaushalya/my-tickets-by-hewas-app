@@ -1,5 +1,6 @@
 package com.jayanidukaushalya.myticketsbyhewas.ui.events;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -27,11 +28,14 @@ import com.jayanidukaushalya.myticketsbyhewas.data.remote.PurchaseApiClientImpl;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.ReserveTicketsRequest;
 import com.jayanidukaushalya.myticketsbyhewas.databinding.FragmentCheckoutBinding;
 import com.jayanidukaushalya.myticketsbyhewas.databinding.ItemCheckoutTicketRowBinding;
+import com.jayanidukaushalya.myticketsbyhewas.notification.NotificationHelper;
+import com.jayanidukaushalya.myticketsbyhewas.notification.ReminderScheduler;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -101,6 +105,7 @@ public class CheckoutFragment extends Fragment {
     private String eventImageUrl;
     private String eventDateTime;
     private String eventVenue;
+    private String eventStartTime;
 
     private void parseArgs() {
         Bundle args = getArguments();
@@ -111,6 +116,7 @@ public class CheckoutFragment extends Fragment {
         eventImageUrl = args.getString("eventImageUrl", "");
         eventDateTime = args.getString("eventDateTime", "");
         eventVenue = args.getString("eventVenue", "");
+        eventStartTime = args.getString("eventStartTime", "");
         
         // Parse tickets
         String json = args.getString("ticketsJson");
@@ -472,6 +478,7 @@ public class CheckoutFragment extends Fragment {
                 if (purchase != null && purchase.getPurchases() != null && !purchase.getPurchases().isEmpty()) {
                     firstPurchaseId = purchase.getPurchases().get(0).getPurchaseId();
                 }
+                notifyPurchase(purchase, firstPurchaseId);
                 onAllConfirmed(firstPurchaseId);
             }
 
@@ -481,6 +488,28 @@ public class CheckoutFragment extends Fragment {
                 showErrorSnackbar(errorMessage);
             }
         });
+    }
+
+    private void notifyPurchase(@Nullable PurchaseResponse purchase, @Nullable String purchaseId) {
+        if (purchase == null || !isAdded()) return;
+        Context context = requireContext().getApplicationContext();
+
+        int ticketCount = 0;
+        if (purchase.getPurchases() != null) {
+            for (PurchaseResponse.ConfirmedLine line : purchase.getPurchases()) {
+                ticketCount += line.getQty();
+            }
+        }
+
+        // Guests cannot open tickets in the app, so only link signed-in users to the ticket
+        String ticketLink = FirebaseAuth.getInstance().getCurrentUser() != null ? purchaseId : null;
+        NotificationHelper.showPurchaseConfirmed(context, eventName, Math.max(ticketCount, 1), ticketLink);
+
+        Date start = EventScheduleFormatter.parseIso(eventStartTime);
+        if (start != null && purchase.getOrderId() != null) {
+            ReminderScheduler.scheduleEventReminder(
+                    context, purchase.getOrderId(), eventName, start.getTime(), ticketLink);
+        }
     }
 
     private void onAllConfirmed(@Nullable String newlyPurchasedTicketId) {

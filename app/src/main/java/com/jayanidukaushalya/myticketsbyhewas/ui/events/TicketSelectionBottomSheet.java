@@ -345,6 +345,7 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
                         null,
                         selectedSlot.getStartTime()));
                 result.putString("eventVenue", event != null && event.getVenueName() != null ? event.getVenueName() : "");
+                result.putString("eventStartTime", selectedSlot.getStartTime());
             }
             
             getParentFragmentManager().setFragmentResult(RESULT_KEY, result);

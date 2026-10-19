@@ -144,4 +144,16 @@
     <string name="action_cancel">Cancel</string>
     <string name="content_desc_event_image">Event banner image</string>
     <string name="content_desc_profile_photo">Profile photo</string>
+
+    <string name="notification_channel_purchases">Purchases</string>
+    <string name="notification_channel_purchases_desc">Confirmation when your tickets are purchased</string>
+    <string name="notification_channel_reminders">Event reminders</string>
+    <string name="notification_channel_reminders_desc">Reminders before your events start</string>
+    <string name="notification_purchase_title">Tickets confirmed</string>
+    <plurals name="notification_purchase_text">
+        <item quantity="one">%1$d ticket for %2$s is ready. Tap to view your QR code.</item>
+        <item quantity="other">%1$d tickets for %2$s are ready. Tap to view your QR code.</item>
+    </plurals>
+    <string name="notification_reminder_title">Your event starts in 1 hour</string>
+    <string name="notification_reminder_text">%1$s starts at %2$s. Have your ticket QR code ready at the entrance.</string>
 </resources>
