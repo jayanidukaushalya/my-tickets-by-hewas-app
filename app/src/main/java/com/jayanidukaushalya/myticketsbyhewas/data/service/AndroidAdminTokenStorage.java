@@ -8,10 +8,6 @@ import java.security.GeneralSecurityException;
 import androidx.security.crypto.EncryptedSharedPreferences;
 import androidx.security.crypto.MasterKey;
 
-/**
- * Stores the Better Auth bearer token used for admin API calls.
- * Uses EncryptedSharedPreferences for secure-at-rest token storage.
- */
 public class AndroidAdminTokenStorage implements TokenStorage {
 
     private static final String PREFS_FILE_NAME = "admin_auth_token_prefs";

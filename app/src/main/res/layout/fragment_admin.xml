@@ -17,7 +17,6 @@
             android:paddingHorizontal="@dimen/spacing_lg"
             android:paddingTop="120dp">
 
-            <!-- Login section (Simplified, No Layout Header) -->
             <LinearLayout
                 android:id="@+id/layout_login"
                 android:layout_width="match_parent"
@@ -103,7 +102,6 @@
 
             </LinearLayout>
 
-            <!-- Ticket validation section (Remains as is, used after login) -->
             <LinearLayout
                 android:id="@+id/layout_ticket_check"
                 android:layout_width="match_parent"

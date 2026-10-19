@@ -47,7 +47,6 @@ public class AdminEventsFragment extends Fragment implements EventAdapter.OnEven
         setupToolbar();
         observeViewModel();
 
-        // Load events once we’re on this screen.
         adminViewModel.loadAdminActiveEvents();
     }
 
@@ -86,7 +85,6 @@ public class AdminEventsFragment extends Fragment implements EventAdapter.OnEven
     private void observeViewModel() {
         adminViewModel.getIsAuthenticated().observe(getViewLifecycleOwner(), isAuthenticated -> {
             if (Boolean.TRUE.equals(isAuthenticated)) return;
-            // Token cleared/expired -> go back to login.
             NavController nav = Navigation.findNavController(requireView());
             nav.popBackStack(R.id.nav_admin, false);
         });
@@ -144,7 +142,6 @@ public class AdminEventsFragment extends Fragment implements EventAdapter.OnEven
 
     @Override
     public void onBuyClick(Event event) {
-        // In admin mode, we don't “buy”; treat as same as click.
         onEventClick(event);
     }
 

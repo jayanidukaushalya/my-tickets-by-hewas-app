@@ -4,10 +4,6 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/**
- * Request model for reserving tickets.
- * Used for both guest and authenticated users.
- */
 public class ReserveTicketsRequest {
 
     @SerializedName("email")

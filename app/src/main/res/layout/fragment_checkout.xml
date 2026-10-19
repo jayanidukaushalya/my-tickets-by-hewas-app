@@ -31,7 +31,6 @@
             android:paddingStart="@dimen/spacing_md"
             android:paddingEnd="@dimen/spacing_md">
 
-            <!-- ── Ticket Stub Card ───────────────────────────────────── -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -46,7 +45,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Header: Image with Text Overlay -->
                     <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="160dp">
@@ -59,13 +57,11 @@
                             android:src="@drawable/ic_event_placeholder"
                             android:contentDescription="@null" />
 
-                        <!-- Gradient Overlay for readability -->
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:background="@drawable/bg_ticket_gradient_overlay" />
 
-                        <!-- Text Overlay -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -108,7 +104,6 @@
 
                     </FrameLayout>
 
-                    <!-- Dashed Divider -->
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
@@ -117,7 +112,6 @@
                         android:background="@drawable/bg_dashed_divider"
                         android:alpha="0.3" />
 
-                    <!-- Bottom section: Ticket line items -->
                     <LinearLayout
                         android:id="@+id/layout_ticket_items"
                         android:layout_width="match_parent"
@@ -125,14 +119,11 @@
                         android:orientation="vertical"
                         android:padding="@dimen/spacing_md">
 
-                        <!-- Ticket item rows are added here dynamically -->
-
                     </LinearLayout>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ── Contact Details ────────────────────────────────────── -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -208,7 +199,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ── Security Notice ───────────────────────────────────── -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -238,7 +228,6 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- ── Sticky Bottom Bar ──────────────────────────────────────────── -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -247,7 +236,6 @@
         android:orientation="vertical"
         android:padding="@dimen/spacing_md">
 
-        <!-- Total summary row -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

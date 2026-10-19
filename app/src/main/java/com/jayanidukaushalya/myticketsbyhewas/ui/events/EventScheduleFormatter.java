@@ -7,10 +7,6 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/**
- * Utility for formatting ISO date/time strings from the API into display strings.
- * The API returns UTC timestamps; they are displayed in Sri Lanka time.
- */
 public final class EventScheduleFormatter {
 
     private static final TimeZone UTC = TimeZone.getTimeZone("UTC");
@@ -19,7 +15,6 @@ public final class EventScheduleFormatter {
     private EventScheduleFormatter() {
     }
 
-    /** Formats an ISO datetime string to "h:mm a" (e.g. "10:00 AM"). */
     static String formatTime(@Nullable String isoDateTime) {
         Date parsed = parseIso(isoDateTime);
         if (parsed == null) return isoDateTime != null ? isoDateTime : "";
@@ -28,7 +23,6 @@ public final class EventScheduleFormatter {
         return fmt.format(parsed);
     }
 
-    /** Formats an ISO datetime/date string to "MMM d, yyyy" or "MMM d". */
     static String formatDate(@Nullable String isoDateTime, boolean includeYear) {
         Date parsed = parseIso(isoDateTime);
         if (parsed == null) return isoDateTime != null ? isoDateTime : "";
@@ -38,10 +32,6 @@ public final class EventScheduleFormatter {
         return fmt.format(parsed);
     }
 
-    /**
-     * Returns a time range string like "10:00 AM – 2:00 PM" or "10:00 AM onwards"
-     * when {@code endTime} is null.
-     */
     static String formatTimeRange(@Nullable String startTime, @Nullable String endTime) {
         String start = formatTime(startTime);
         if (endTime == null || endTime.isEmpty()) {
@@ -50,11 +40,6 @@ public final class EventScheduleFormatter {
         return start + " – " + formatTime(endTime);
     }
 
-    /**
-     * Returns a single-line display string.
-     * For single-day events: "Mar 25, 2026 • 10:00 AM"
-     * For multi-day: "Mar 25 – Mar 27, 2026 • 10:00 AM"
-     */
     public static String formatDateTimeDisplay(@Nullable String isoDate, @Nullable String isoEndDate, @Nullable String isoStartTime) {
         if (isoDate == null && isoStartTime == null) return "";
         String datePart;
@@ -77,8 +62,6 @@ public final class EventScheduleFormatter {
         sameMonth.setTimeZone(EVENT_TZ);
         withYear.setTimeZone(EVENT_TZ);
 
-        // Simple check: if years or months differ, just show Full -> Full
-        // But the common case is Mar 25 - Mar 27, 2026
         return sameMonth.format(d1) + " – " + withYear.format(d2);
     }
 

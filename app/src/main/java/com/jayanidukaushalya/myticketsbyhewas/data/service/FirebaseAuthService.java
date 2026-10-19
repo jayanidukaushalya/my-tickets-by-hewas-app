@@ -11,10 +11,6 @@ import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
 
-/**
- * Firebase implementation of the AuthService interface.
- * Handles all Firebase Authentication operations including email/password and Google OAuth.
- */
 public class FirebaseAuthService implements AuthService {
 
     private final FirebaseAuth firebaseAuth;
@@ -32,7 +28,6 @@ public class FirebaseAuthService implements AuthService {
                         if (task.isSuccessful() && task.getResult() != null) {
                             FirebaseUser user = task.getResult().getUser();
                             if (user != null) {
-                                // Get ID token after successful signup
                                 user.getIdToken(false)
                                         .addOnCompleteListener(new OnCompleteListener<com.google.firebase.auth.GetTokenResult>() {
                                             @Override
@@ -64,7 +59,6 @@ public class FirebaseAuthService implements AuthService {
                         if (task.isSuccessful() && task.getResult() != null) {
                             FirebaseUser user = task.getResult().getUser();
                             if (user != null) {
-                                // Get ID token after successful sign-in
                                 user.getIdToken(false)
                                         .addOnCompleteListener(new OnCompleteListener<com.google.firebase.auth.GetTokenResult>() {
                                             @Override
@@ -97,7 +91,6 @@ public class FirebaseAuthService implements AuthService {
                         if (task.isSuccessful() && task.getResult() != null) {
                             FirebaseUser user = task.getResult().getUser();
                             if (user != null) {
-                                // Get Firebase ID token after successful Google sign-in
                                 user.getIdToken(false)
                                         .addOnCompleteListener(new OnCompleteListener<com.google.firebase.auth.GetTokenResult>() {
                                             @Override
@@ -153,7 +146,6 @@ public class FirebaseAuthService implements AuthService {
             return;
         }
 
-        // Force refresh to ensure token is valid
         user.getIdToken(false)
                 .addOnCompleteListener(new OnCompleteListener<com.google.firebase.auth.GetTokenResult>() {
                     @Override
@@ -172,12 +164,6 @@ public class FirebaseAuthService implements AuthService {
                 });
     }
 
-    /**
-     * Translates Firebase error codes to user-friendly messages.
-     *
-     * @param exception The exception from Firebase
-     * @return User-friendly error message
-     */
     private String translateError(Exception exception) {
         if (exception == null) {
             return "An unknown error occurred";

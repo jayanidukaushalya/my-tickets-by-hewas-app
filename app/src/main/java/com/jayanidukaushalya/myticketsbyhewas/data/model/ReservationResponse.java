@@ -2,9 +2,6 @@ package com.jayanidukaushalya.myticketsbyhewas.data.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Response model for ticket reservation (step 1).
- */
 public class ReservationResponse {
 
     @SerializedName("orderSessionId")

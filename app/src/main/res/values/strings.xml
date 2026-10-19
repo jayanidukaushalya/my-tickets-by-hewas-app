@@ -1,12 +1,10 @@
 <resources>
     <string name="app_name">My Tickets by Hewas</string>
 
-    <!-- Navigation -->
     <string name="nav_events">Events</string>
     <string name="nav_profile">Profile</string>
     <string name="nav_admin">Admin</string>
 
-    <!-- Events screen -->
     <string name="title_events">Events</string>
     <string name="label_upcoming_events">Upcoming Events</string>
     <string name="label_no_events">No events available right now.\nCheck back soon!</string>
@@ -16,7 +14,6 @@
     <string name="hint_date_range">Filter by date</string>
     <string name="title_select_date_range">Select Date Range</string>
 
-    <!-- Filter chip labels -->
     <string name="filter_conference">Conference</string>
     <string name="filter_festival">Festival</string>
     <string name="filter_concert">Concert</string>
@@ -25,7 +22,6 @@
     <string name="filter_single_day">Single Day</string>
     <string name="filter_multi_day">Multi Day</string>
 
-    <!-- Event detail -->
     <string name="title_event_detail">Event Details</string>
     <string name="label_date_time">Date &amp; Time</string>
     <string name="label_venue">Venue</string>
@@ -38,7 +34,6 @@
     <string name="format_price">LKR %.2f</string>
     <string name="label_onwards">onwards</string>
 
-    <!-- Ticket selection bottom sheet -->
     <string name="label_select_date">Select Date</string>
     <string name="label_select_time_slot">Select Time Slot</string>
     <string name="label_select_tickets">Select Tickets</string>
@@ -63,7 +58,6 @@
     <string name="action_pay_now">Pay Now</string>
     <string name="action_pay_total">Pay %s Now</string>
 
-    <!-- Profile screen -->
     <string name="title_profile">Profile</string>
     <string name="label_sign_in_prompt">Sign in to view your purchase history and manage your tickets.</string>
     <string name="action_sign_in">Sign In</string>
@@ -82,7 +76,6 @@
     <string name="action_save_profile">Save</string>
     <string name="label_profile_updated">Profile updated</string>
 
-    <!-- Auth -->
     <string name="title_sign_in">Sign In</string>
     <string name="hint_email">Email address</string>
     <string name="hint_password">Password</string>
@@ -98,7 +91,6 @@
     <string name="action_continue_google">Continue with Google</string>
     <string name="label_divider_or">OR</string>
 
-    <!-- Admin screen -->
     <string name="title_admin">Admin — Ticket Check</string>
     <string name="title_admin_login">Admin Login</string>
     <string name="title_admin_events">Select Event</string>
@@ -111,7 +103,6 @@
 
     <string name="label_awaiting_scan">Awaiting ticket scan or ID…</string>
 
-    <!-- Ticket item -->
     <string name="label_ticket_status_valid">Valid</string>
     <string name="label_ticket_status_used">Used</string>
     <string name="label_ticket_status_expired">Expired</string>
@@ -123,7 +114,6 @@
     <string name="action_view_original_event">View Original Event</string>
     <string name="title_ticket_details">Ticket Details</string>
 
-    <!-- Admin Scanner -->
     <string name="title_admin_scanner">Scan Tickets</string>
     <string name="label_scan_instruction">Point camera at a ticket QR code</string>
     <string name="label_total_sold">Total Sold</string>
@@ -138,7 +128,6 @@
     <string name="label_permission_required">Camera permission is required to scan QR codes</string>
     <string name="action_grant_permission">Grant Permission</string>
 
-    <!-- Generic -->
     <string name="label_error">Something went wrong. Please try again.</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Cancel</string>

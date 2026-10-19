@@ -23,10 +23,6 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-/**
- * Implementation of PurchaseApiClient using Retrofit.
- * Handles purchase-related API operations with proper error handling and token management.
- */
 public class PurchaseApiClientImpl implements PurchaseApiClient {
 
     private static final String BASE_URL = BuildConfig.API_BASE_URL;
@@ -50,11 +46,6 @@ public class PurchaseApiClientImpl implements PurchaseApiClient {
         apiService = retrofit.create(PurchaseApiService.class);
     }
 
-    /**
-     * Get singleton instance of PurchaseApiClientImpl.
-     *
-     * @return Singleton instance
-     */
     public static synchronized PurchaseApiClientImpl getInstance() {
         if (instance == null) {
             instance = new PurchaseApiClientImpl();
@@ -161,12 +152,6 @@ public class PurchaseApiClientImpl implements PurchaseApiClient {
         });
     }
 
-    /**
-     * Convert HTTP status codes to user-friendly error messages.
-     *
-     * @param statusCode HTTP status code
-     * @return User-friendly error message
-     */
     private String getErrorMessage(int statusCode) {
         switch (statusCode) {
             case 400:

@@ -33,8 +33,6 @@ public class Event {
     @SerializedName("location")
     private EventLocation location;
 
-    // ── Convenience helpers ──────────────────────────────────────────────────
-
     public String getId() { return id; }
     public String getName() { return name; }
     public String getDescription() { return description; }
@@ -45,13 +43,11 @@ public class Event {
     public List<EventDate> getEventDates() { return eventDates; }
     public EventLocation getLocation() { return location; }
 
-    /** Returns the ISO date string of the first event date, or null. */
     public String getFirstDate() {
         if (eventDates == null || eventDates.isEmpty()) return null;
         return eventDates.get(0).getDate();
     }
 
-    /** Returns the ISO date string of the last unique event date, or null. */
     public String getLastDate() {
         List<String> unique = getUniqueDates();
         if (unique.isEmpty()) return null;
@@ -68,7 +64,6 @@ public class Event {
         return unique;
     }
 
-    /** Returns the startTime of the first time slot of the first date, or null. */
     public String getFirstStartTime() {
         if (eventDates == null || eventDates.isEmpty()) return null;
         List<EventTimeSlot> slots = eventDates.get(0).getTimeSlots();
@@ -76,20 +71,14 @@ public class Event {
         return slots.get(0).getStartTime();
     }
 
-    /** Returns the venue name from the nested location, or null. */
     public String getVenueName() {
         return location != null ? location.getVenue() : null;
     }
 
-    /** Returns the venue address from the nested location, or null. */
     public String getVenueAddress() {
         return location != null ? location.getAddress() : null;
     }
 
-    /**
-     * Returns the lowest ticket price across all dates/slots, or 0 if none.
-     * The API returns price as a String (e.g. "50000").
-     */
     public double getLowestPrice() {
         if (eventDates == null) return 0;
         double min = Double.MAX_VALUE;
@@ -109,7 +98,6 @@ public class Event {
 
     public boolean isFree() { return getLowestPrice() <= 0; }
 
-    /** Returns true when there are 2+ distinct ticket prices across all dates and slots. */
     public boolean hasMultiplePrices() {
         if (eventDates == null) return false;
         double firstPrice = -1;

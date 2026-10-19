@@ -2,10 +2,6 @@ package com.jayanidukaushalya.myticketsbyhewas.data.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Customer model representing a user in the system.
- * Can be linked to a Firebase UID for authenticated users or remain unlinked for guest users.
- */
 public class Customer {
 
     @SerializedName("id")
@@ -32,7 +28,6 @@ public class Customer {
     @SerializedName("updatedAt")
     private String updatedAt;
 
-    // Constructors
     public Customer() {
     }
 
@@ -47,7 +42,6 @@ public class Customer {
         this.updatedAt = updatedAt;
     }
 
-    // Getters and Setters
     public String getId() {
         return id;
     }

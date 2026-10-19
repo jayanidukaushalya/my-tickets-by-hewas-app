@@ -67,7 +67,6 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
 
         void bind(Ticket ticket) {
             binding.getRoot().setOnClickListener(v -> {
-                // Already used tickets should not be actionable.
                 if (ticket.isUsed()) return;
                 if (listener != null) listener.onTicketClick(ticket);
             });
@@ -76,7 +75,6 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
             binding.textEventTitle.setText(ticket.getEventTitle());
             binding.textEventDate.setText(ticket.getEventDate());
             
-            // Display ticket name (e.g., Regular, VIP) if available
             if (ticket.getTicketName() != null && !ticket.getTicketName().isEmpty()) {
                 binding.textTicketName.setVisibility(View.VISIBLE);
                 binding.textTicketName.setText(ticket.getTicketName());

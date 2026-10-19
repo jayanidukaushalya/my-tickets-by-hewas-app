@@ -21,7 +21,6 @@ public class EventTicket {
     public String getPrice() { return price; }
     public int getQty() { return qty; }
 
-    /** Returns numeric price value, or 0 if null/unparseable. */
     public double getPriceAsDouble() {
         if (price == null) return 0;
         try { return Double.parseDouble(price); } catch (NumberFormatException e) { return 0; }

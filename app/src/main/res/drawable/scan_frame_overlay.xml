@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Hollow rounded-rectangle "viewfinder" frame drawn with four corner brackets.
-  Uses layer-list: the outer shape fills transparent, the stroke becomes the bracket.
--->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Thin full-border outline for the scan frame -->
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="8dp" />
@@ -14,7 +9,6 @@
             <solid android:color="#00000000" />
         </shape>
     </item>
-    <!-- Slightly brighter corner emphasis layer (4 dp, clipped to corners via padding) -->
     <item
         android:bottom="16dp"
         android:left="0dp"

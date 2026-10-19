@@ -121,8 +121,6 @@ public class EventDetailFragment extends Fragment implements OnMapReadyCallback 
         binding.buttonBuy.setOnClickListener(v -> onBuyClicked());
     }
 
-    // ── Schedule section ────────────────────────────────────────────────────
-
     private void buildScheduleSection(Event event) {
         LinearLayout container = binding.layoutScheduleContent;
         container.removeAllViews();
@@ -146,9 +144,6 @@ public class EventDetailFragment extends Fragment implements OnMapReadyCallback 
         }
     }
 
-    /**
-     * Merges time slots for the same calendar day so duplicate API rows do not repeat the date.
-     */
     private Map<String, List<EventTimeSlot>> mergeSlotsByDate(List<EventDate> dates) {
         Map<String, List<EventTimeSlot>> map = new LinkedHashMap<>();
         for (EventDate d : dates) {
@@ -193,8 +188,6 @@ public class EventDetailFragment extends Fragment implements OnMapReadyCallback 
         container.addView(dayBinding.getRoot());
     }
 
-    // ── Price bar ───────────────────────────────────────────────────────────
-
     private void populatePriceBar(Event event) {
         if (event.isFree()) {
             binding.textPriceLabel.setText(getString(R.string.label_tickets_available).toUpperCase());
@@ -211,8 +204,6 @@ public class EventDetailFragment extends Fragment implements OnMapReadyCallback 
             }
         }
     }
-
-    // ── Map ─────────────────────────────────────────────────────────────────
 
     private void setupMap() {
         SupportMapFragment mapFragment = (SupportMapFragment)
@@ -266,8 +257,6 @@ public class EventDetailFragment extends Fragment implements OnMapReadyCallback 
         startActivity(intent);
     }
 
-    // ── Buy flow ─────────────────────────────────────────────────────────────
-
     private void onBuyClicked() {
         if (currentEvent == null) return;
         TicketSelectionBottomSheet sheet = TicketSelectionBottomSheet.newInstance();
@@ -290,8 +279,6 @@ public class EventDetailFragment extends Fragment implements OnMapReadyCallback 
                 args
         );
     }
-
-    // ── Helpers ──────────────────────────────────────────────────────────────
 
     private int dpToPx(int dp) {
         return Math.round(dp * getResources().getDisplayMetrics().density);

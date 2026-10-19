@@ -14,7 +14,6 @@
         android:paddingTop="@dimen/spacing_xxl"
         android:paddingBottom="@dimen/spacing_xl">
 
-        <!-- ── App brand header ─────────────────────────────────── -->
         <LinearLayout
             android:id="@+id/layout_header"
             android:layout_width="0dp"
@@ -26,7 +25,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Bold app name — matches reference "M-TICKETS" style -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -38,7 +36,6 @@
                 android:textAlignment="center"
                 android:letterSpacing="0.05" />
 
-            <!-- Subtitle label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -51,7 +48,6 @@
 
         </LinearLayout>
 
-        <!-- ── Form card ─────────────────────────────────────────── -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_form"
             android:layout_width="0dp"
@@ -71,7 +67,6 @@
                 android:orientation="vertical"
                 android:padding="@dimen/spacing_lg">
 
-                <!-- EMAIL label -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -82,7 +77,6 @@
                     android:textStyle="bold"
                     android:letterSpacing="0.1" />
 
-                <!-- Email input — FilledBox style with dark fill -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/input_layout_email"
                     style="@style/Widget.Material3.TextInputLayout.FilledBox"
@@ -106,7 +100,6 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- PASSWORD label -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -118,7 +111,6 @@
                     android:textStyle="bold"
                     android:letterSpacing="0.1" />
 
-                <!-- Password input -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/input_layout_password"
                     style="@style/Widget.Material3.TextInputLayout.FilledBox"
@@ -143,7 +135,6 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Forgot password link -->
                 <TextView
                     android:id="@+id/text_forgot_password"
                     android:layout_width="wrap_content"
@@ -156,7 +147,6 @@
                     android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
                     android:textColor="?attr/colorPrimary" />
 
-                <!-- Login button — solid green, wide, bold uppercase -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_login"
                     android:layout_width="match_parent"
@@ -168,7 +158,6 @@
                     android:letterSpacing="0.1"
                     app:cornerRadius="8dp" />
 
-                <!-- OR divider -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -198,7 +187,6 @@
 
                 </LinearLayout>
 
-                <!-- Google Sign-In button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_google_login"
                     style="@style/Widget.Material3.Button.OutlinedButton"
@@ -213,7 +201,6 @@
                     app:iconGravity="textStart"
                     app:strokeColor="@color/outline" />
 
-                <!-- Error text -->
                 <TextView
                     android:id="@+id/text_error"
                     android:layout_width="match_parent"
@@ -224,7 +211,6 @@
                     android:textColor="?attr/colorError"
                     android:visibility="gone" />
 
-                <!-- Registration link -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -257,7 +243,6 @@
 
         </com.google.android.material.card.MaterialCardView>
         
-        <!-- Progress bar -->
         <ProgressBar
             android:id="@+id/progress_bar"
             android:layout_width="wrap_content"

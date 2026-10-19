@@ -5,7 +5,6 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <!-- Handle bar -->
     <View
         android:layout_width="32dp"
         android:layout_height="4dp"
@@ -14,7 +13,6 @@
         android:background="@color/outline"
         android:backgroundTint="@color/outline" />
 
-    <!-- Header: back button + title -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -50,7 +48,6 @@
         android:layout_height="1dp"
         android:background="@color/outline" />
 
-    <!-- Selection list (date / time-slot steps) -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_selection"
         android:layout_width="match_parent"
@@ -60,7 +57,6 @@
         android:paddingTop="@dimen/spacing_sm"
         android:visibility="visible" />
 
-    <!-- Ticket rows (ticket step) -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll_tickets"
         android:layout_width="match_parent"
@@ -77,7 +73,6 @@
 
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Footer: total + confirm (ticket step only) -->
     <LinearLayout
         android:id="@+id/layout_footer"
         android:layout_width="match_parent"

@@ -17,7 +17,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- Banner image with gradient overlay -->
         <FrameLayout
             android:id="@+id/frame_banner"
             android:layout_width="0dp"
@@ -53,7 +52,6 @@
 
         </FrameLayout>
 
-        <!-- Event info section -->
         <LinearLayout
             android:id="@+id/layout_info"
             android:layout_width="0dp"
@@ -130,7 +128,6 @@
 
         </LinearLayout>
 
-        <!-- Subtle divider -->
         <View
             android:id="@+id/divider"
             android:layout_width="0dp"
@@ -141,7 +138,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layout_info" />
 
-        <!-- Price + Buy row -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"

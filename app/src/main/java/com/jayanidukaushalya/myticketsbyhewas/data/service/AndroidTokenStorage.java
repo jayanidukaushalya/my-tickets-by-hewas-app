@@ -9,10 +9,6 @@ import androidx.security.crypto.MasterKey;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 
-/**
- * Android implementation of TokenStorage using EncryptedSharedPreferences.
- * Uses Android Keystore for secure token storage with automatic encryption.
- */
 public class AndroidTokenStorage implements TokenStorage {
 
     private static final String PREFS_FILE_NAME = "auth_token_prefs";
@@ -20,20 +16,12 @@ public class AndroidTokenStorage implements TokenStorage {
 
     private final SharedPreferences sharedPreferences;
 
-    /**
-     * Creates an AndroidTokenStorage instance with encrypted storage.
-     *
-     * @param context Application context
-     * @throws TokenStorageException if initialization fails
-     */
     public AndroidTokenStorage(Context context) throws TokenStorageException {
         try {
-            // Create or retrieve the master key for encryption
             MasterKey masterKey = new MasterKey.Builder(context)
                     .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
                     .build();
 
-            // Create encrypted shared preferences
             this.sharedPreferences = EncryptedSharedPreferences.create(
                     context,
                     PREFS_FILE_NAME,

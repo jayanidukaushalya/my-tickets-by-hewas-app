@@ -18,7 +18,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- Banner image (Smaller height for admin) -->
         <FrameLayout
             android:id="@+id/frame_banner"
             android:layout_width="0dp"
@@ -54,7 +53,6 @@
 
         </FrameLayout>
 
-        <!-- Event info section (Basic details only) -->
         <LinearLayout
             android:id="@+id/layout_info"
             android:layout_width="0dp"

@@ -2,9 +2,6 @@ package com.jayanidukaushalya.myticketsbyhewas.data.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Request model for linking an existing customer to a Firebase UID.
- */
 public class LinkCustomerRequest {
 
     @SerializedName("email")

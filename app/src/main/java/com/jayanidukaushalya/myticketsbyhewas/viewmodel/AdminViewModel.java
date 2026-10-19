@@ -57,12 +57,10 @@ public class AdminViewModel extends AndroidViewModel {
         try {
             adminTokenStorage = new AndroidAdminTokenStorage(application.getApplicationContext());
         } catch (TokenStorageException e) {
-            // If secure token storage fails to initialize, treat admin as unauthenticated.
             adminTokenStorage = null;
             isAuthenticated.setValue(false);
         }
 
-        // Load existing token (if any) so the admin screen can show authenticated UI immediately.
         if (adminTokenStorage != null) {
             try {
                 String token = adminTokenStorage.getToken();
@@ -158,7 +156,6 @@ public class AdminViewModel extends AndroidViewModel {
 
         AdminSignInRequest payload = new AdminSignInRequest(email.trim(), password);
         String origin = BuildConfig.API_BASE_URL;
-        // API_BASE_URL ends with "/api/" (e.g. http://10.0.2.2:3000/api/). Better Auth expects Origin without path.
         origin = origin.replace("/api/", "/").replace("/api", "");
         if (origin.endsWith("/")) origin = origin.substring(0, origin.length() - 1);
 
@@ -169,7 +166,6 @@ public class AdminViewModel extends AndroidViewModel {
                     public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                         try {
                             if (response.isSuccessful()) {
-                                // Better Auth bearer plugin returns token in `set-auth-token` header.
                                 String token = response.headers().get("set-auth-token");
                                 if (token == null || token.isEmpty()) {
                                     errorMessage.postValue("Login succeeded but token header was missing.");
@@ -188,7 +184,6 @@ public class AdminViewModel extends AndroidViewModel {
                                             msg = err;
                                         }
                                     } catch (IOException ignored) {
-                                        // Keep default msg.
                                     }
                                 }
                                 errorMessage.postValue(msg);
@@ -262,7 +257,6 @@ public class AdminViewModel extends AndroidViewModel {
                                 isAdminEventsLastPage = current.size() >= total || incoming.size() < ADMIN_EVENTS_PAGE_LIMIT;
                             } else {
                                 if (!clearOnFirstPage) {
-                                    // Roll back page increment if "load more" failed.
                                     adminEventsPage = Math.max(1, adminEventsPage - 1);
                                 }
                                 errorMessage.postValue("Failed to load events. Code: " + response.code());
@@ -324,11 +318,9 @@ public class AdminViewModel extends AndroidViewModel {
                 errorMessage,
                 () -> {
                     isLoading.postValue(false);
-                    // Refresh the stats card after each scan so counts stay current.
                     refreshEventStats();
                 },
                 () -> {
-                    // Session expired/invalid -> clear token and show login screen again.
                     try {
                         adminTokenStorage.clearToken();
                     } catch (TokenStorageException ignored) {

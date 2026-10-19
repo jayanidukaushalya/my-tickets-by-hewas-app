@@ -4,9 +4,6 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/**
- * Response model for POST /tickets/purchase/confirm (paid order + line items).
- */
 public class PurchaseResponse {
 
     @SerializedName("orderId")

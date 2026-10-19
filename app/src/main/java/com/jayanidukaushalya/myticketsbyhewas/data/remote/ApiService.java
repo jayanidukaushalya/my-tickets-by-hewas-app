@@ -19,19 +19,6 @@ import retrofit2.http.Query;
 
 public interface ApiService {
 
-    /**
-     * List events with optional server-side pagination, search and filters.
-     *
-     * @param search       free-text search term
-     * @param page         1-based page number (default 1)
-     * @param limit        page size (default 8 per API)
-     * @param eventType    e.g. "conference", "festival"
-     * @param scheduleType e.g. "single_day", "multi_day"
-     * @param dateFrom     ISO-8601 start date filter
-     * @param dateTo       ISO-8601 end date filter
-     * @param field        sort field name
-     * @param order        "asc" or "desc"
-     */
     @GET("events")
     Call<ApiResponse<ApiListData<Event>>> getEvents(
             @Query("search") String search,

@@ -16,11 +16,6 @@ import java.io.IOException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
-/**
- * Keeps generated ticket QR codes as PNG files in the app's internal storage
- * (files/ticket_qr), so a ticket opens with the saved image instead of
- * regenerating it every time.
- */
 public final class QrImageStore {
 
     public interface Callback {

@@ -121,8 +121,6 @@ public class DemoFragment extends Fragment implements SensorEventListener {
         executor.shutdownNow();
     }
 
-    // Network
-
     private void showConnectionStatus() {
         ConnectivityManager cm = requireContext().getSystemService(ConnectivityManager.class);
         NetworkCapabilities caps = cm != null ? cm.getNetworkCapabilities(cm.getActiveNetwork()) : null;
@@ -200,8 +198,6 @@ public class DemoFragment extends Fragment implements SensorEventListener {
         }
     }
 
-    // Notifications
-
     private void showNotificationStatus() {
         Context context = requireContext();
         boolean exactAllowed = ReminderScheduler.canScheduleExactAlarms(context);
@@ -245,8 +241,6 @@ public class DemoFragment extends Fragment implements SensorEventListener {
                 Uri.parse("package:" + requireContext().getPackageName()));
         startActivity(intent);
     }
-
-    // Sensors
 
     private void startSensors() {
         Sensor accelerometer = sensorManager != null
@@ -293,8 +287,6 @@ public class DemoFragment extends Fragment implements SensorEventListener {
         binding.textShake.setText(String.format(Locale.US, "Shake detected (%d)", shakeCount));
     }
 
-    // Telephony
-
     private void showTelephonyInfo() {
         Context context = requireContext();
         boolean canCall = TelephonyUtils.canUseTelephony(context);
@@ -306,8 +298,6 @@ public class DemoFragment extends Fragment implements SensorEventListener {
                 operator.isEmpty() ? "Unknown" : operator));
         binding.buttonCallSupport.setEnabled(canCall);
     }
-
-    // Storage
 
     private void loadStorageInfo() {
         Context context = requireContext().getApplicationContext();

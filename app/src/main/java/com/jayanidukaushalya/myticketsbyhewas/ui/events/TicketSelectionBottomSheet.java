@@ -48,13 +48,9 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
     private EventTimeSlot selectedSlot;
     private List<TicketQuantity> ticketQuantities;
 
-    // ── Factory ──────────────────────────────────────────────────────────────
-
     public static TicketSelectionBottomSheet newInstance() {
         return new TicketSelectionBottomSheet();
     }
-
-    // ── Lifecycle ────────────────────────────────────────────────────────────
 
     @Nullable
     @Override
@@ -99,8 +95,6 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
         super.onDestroyView();
         binding = null;
     }
-
-    // ── Navigation ───────────────────────────────────────────────────────────
 
     private void navigateToFirstStep() {
         String type = scheduleType();
@@ -147,8 +141,6 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
         binding.buttonBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
     }
 
-    // ── Step: Date ───────────────────────────────────────────────────────────
-
     private void showDateStep() {
         binding.textSheetTitle.setText(R.string.label_select_date);
         showSelectionList();
@@ -185,8 +177,6 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
         return slots.size() + " time slots";
     }
 
-    // ── Step: Time ───────────────────────────────────────────────────────────
-
     private void showTimeStep() {
         binding.textSheetTitle.setText(R.string.label_select_time_slot);
         showSelectionList();
@@ -207,8 +197,6 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
             showStep(STEP_TICKET);
         }));
     }
-
-    // ── Step: Ticket ─────────────────────────────────────────────────────────
 
     private void showTicketStep() {
         binding.textSheetTitle.setText(R.string.label_select_tickets);
@@ -332,13 +320,11 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
             Bundle result = new Bundle();
             result.putString("ticketsJson", jsonArray.toString());
             
-            // Add event data for checkout
             if (event != null) {
                 result.putString("eventName", event.getName());
                 result.putString("eventImageUrl", event.getImage());
             }
             
-            // Add selected time slot data
             if (selectedSlot != null) {
                 result.putString("eventDateTime", EventScheduleFormatter.formatDateTimeDisplay(
                         selectedDate != null ? selectedDate.getDate() : null,
@@ -354,8 +340,6 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
             Snackbar.make(binding.getRoot(), "Error preparing booking", Snackbar.LENGTH_LONG).show();
         }
     }
-
-    // ── View helpers ─────────────────────────────────────────────────────────
 
     private void showSelectionList() {
         binding.recyclerSelection.setVisibility(View.VISIBLE);
@@ -384,8 +368,6 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
         return Math.round(dp * getResources().getDisplayMetrics().density);
     }
 
-    // ── Convenience accessors ─────────────────────────────────────────────────
-
     private String scheduleType() {
         return event.getScheduleType() != null ? event.getScheduleType() : "one_time";
     }
@@ -402,8 +384,6 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
         List<EventTimeSlot> slots = date.getTimeSlots();
         return (slots != null && !slots.isEmpty()) ? slots.get(0) : null;
     }
-
-    // ── Inner: data models ───────────────────────────────────────────────────
 
     private static final class TicketQuantity {
         final EventTicket ticket;
@@ -423,8 +403,6 @@ public class TicketSelectionBottomSheet extends BottomSheetDialogFragment {
             this.secondary = secondary;
         }
     }
-
-    // ── Inner: RecyclerView adapter ──────────────────────────────────────────
 
     private static final class SelectionAdapter extends RecyclerView.Adapter<SelectionAdapter.Vh> {
 

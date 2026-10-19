@@ -48,10 +48,6 @@ public final class ReminderScheduler {
         }
     }
 
-    /**
-     * Schedules a reminder one hour before the event starts. Returns false when that
-     * time has already passed.
-     */
     public static boolean scheduleEventReminder(Context context, String reminderId, String eventName,
                                                 long eventStartMs, @Nullable String purchaseId) {
         long triggerAt = eventStartMs - EVENT_LEAD_TIME_MS;
@@ -94,7 +90,6 @@ public final class ReminderScheduler {
         return prefs(context).getAll().size();
     }
 
-    /** Called after a reboot, when Android has cleared all alarms. */
     static void rescheduleAll(Context context) {
         long now = System.currentTimeMillis();
         SharedPreferences prefs = prefs(context);

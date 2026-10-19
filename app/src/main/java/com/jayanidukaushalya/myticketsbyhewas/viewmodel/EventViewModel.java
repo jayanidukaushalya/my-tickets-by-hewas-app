@@ -20,26 +20,22 @@ public class EventViewModel extends AndroidViewModel {
 
     private final EventRepository eventRepository;
 
-    // ── Pagination state ─────────────────────────────────────────────────────
     private int currentPage = 1;
     private int totalItems  = 0;
     private boolean isLastPage = false;
 
-    // ── Filter / search state ────────────────────────────────────────────────
     private String searchQuery     = null;
     private final List<String> eventTypeFilter = new ArrayList<>();
     private String scheduleTypeFilter = null;
     private String dateFromFilter = null;
     private String dateToFilter   = null;
 
-    // ── Exposed LiveData ─────────────────────────────────────────────────────
     private final MutableLiveData<List<Event>> events       = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<Event>       selectedEvent = new MutableLiveData<>();
     private final MutableLiveData<Boolean>     isLoading    = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean>     isLoadingMore = new MutableLiveData<>(false);
     private final MutableLiveData<String>      errorMessage = new MutableLiveData<>();
 
-    // Internal single-page sink used by the repository callback
     private final MutableLiveData<List<Event>>  pageSink  = new MutableLiveData<>();
     private final MutableLiveData<Integer>      totalSink = new MutableLiveData<>();
 
@@ -47,7 +43,6 @@ public class EventViewModel extends AndroidViewModel {
         super(application);
         eventRepository = new EventRepository();
 
-        // Merge page results into the accumulating events list
         pageSink.observeForever(page -> {
             if (page == null) return;
             if (currentPage == 1) {
@@ -77,9 +72,6 @@ public class EventViewModel extends AndroidViewModel {
         });
     }
 
-    // ── Public API ────────────────────────────────────────────────────────────
-
-    /** Reset to page 1 and reload (used on fresh load / swipe-refresh). */
     public void refresh() {
         currentPage = 1;
         totalItems  = 0;
@@ -89,7 +81,6 @@ public class EventViewModel extends AndroidViewModel {
         fetchPage(1);
     }
 
-    /** Load next page when user scrolls to the end. No-ops if already loading or on last page. */
     public void loadNextPage() {
         Boolean loading = isLoading.getValue();
         Boolean loadingMore = isLoadingMore.getValue();
@@ -99,13 +90,11 @@ public class EventViewModel extends AndroidViewModel {
         fetchPage(currentPage);
     }
 
-    /** Apply a free-text search and reset to page 1. */
     public void setSearch(@Nullable String query) {
         searchQuery = (query == null || query.trim().isEmpty()) ? null : query.trim();
         refresh();
     }
 
-    /** Toggle an eventType filter in the list. */
     public void toggleEventTypeFilter(String eventType, boolean enabled) {
         if (enabled) {
             if (!eventTypeFilter.contains(eventType)) {
@@ -117,13 +106,11 @@ public class EventViewModel extends AndroidViewModel {
         refresh();
     }
 
-    /** Toggle a scheduleType filter (pass null to clear). */
     public void setScheduleTypeFilter(@Nullable String scheduleType) {
         scheduleTypeFilter = scheduleType;
         refresh();
     }
 
-    /** Set a date range filter. Params are timestamps in ms. */
     public void setDateRange(@Nullable Long startMs, @Nullable Long endMs) {
         java.text.SimpleDateFormat sdf =
             new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US);
@@ -148,7 +135,6 @@ public class EventViewModel extends AndroidViewModel {
         errorMessage.observeForever(error -> { if (error != null) isLoading.postValue(false); });
     }
 
-    // ── Getters ───────────────────────────────────────────────────────────────
     public LiveData<List<Event>> getEvents()       { return events; }
     public LiveData<Event> getSelectedEvent()      { return selectedEvent; }
     public LiveData<Boolean> getIsLoading()        { return isLoading; }
@@ -161,7 +147,6 @@ public class EventViewModel extends AndroidViewModel {
     public String getDateFromFilter()              { return dateFromFilter; }
     public String getDateToFilter()                { return dateToFilter; }
 
-    // ── Internal ──────────────────────────────────────────────────────────────
     private void fetchPage(int page) {
         eventRepository.fetchEvents(
                 page,

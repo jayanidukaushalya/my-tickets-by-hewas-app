@@ -5,7 +5,6 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground">
 
-    <!-- ── App bar with toolbar + search + filter chips ─────────────────── -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/app_bar"
         android:layout_width="match_parent"
@@ -14,7 +13,6 @@
         app:elevation="0dp"
         app:liftOnScroll="true">
 
-        <!-- Title row -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
@@ -24,7 +22,6 @@
             app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
             app:titleTextColor="@color/white" />
 
-        <!-- Search & Date Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -33,7 +30,6 @@
             android:paddingHorizontal="@dimen/spacing_md"
             android:layout_marginBottom="@dimen/spacing_sm">
 
-            <!-- Search bar — FilledBox style matching auth screens -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/input_layout_search"
                 style="@style/Widget.Material3.TextInputLayout.FilledBox"
@@ -65,7 +61,6 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Date range trigger -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_date_range"
                 style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
@@ -80,7 +75,6 @@
 
         </LinearLayout>
 
-        <!-- Horizontal filter chip row -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -157,7 +151,6 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- ── Swipe-to-refresh wrapping the RecyclerView ───────────────────── -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_refresh"
         android:layout_width="match_parent"
@@ -175,7 +168,6 @@
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-    <!-- ── Initial load spinner (centred, shown before first data) ────── -->
     <ProgressBar
         android:id="@+id/progress_bar"
         android:layout_width="wrap_content"
@@ -183,7 +175,6 @@
         android:layout_gravity="center"
         android:visibility="gone" />
 
-    <!-- ── Empty state ────────────────────────────────────────────────── -->
     <LinearLayout
         android:id="@+id/layout_empty"
         android:layout_width="wrap_content"
@@ -220,7 +211,6 @@
 
     </LinearLayout>
 
-    <!-- ── Error / connection state ───────────────────────────────────── -->
     <LinearLayout
         android:id="@+id/layout_error"
         android:layout_width="match_parent"

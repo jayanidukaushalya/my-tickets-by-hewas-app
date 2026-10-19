@@ -4,9 +4,6 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/**
- * Standard API shape for list responses: {@code data: { results, total }}.
- */
 public class ApiListData<T> {
 
     @SerializedName("results")

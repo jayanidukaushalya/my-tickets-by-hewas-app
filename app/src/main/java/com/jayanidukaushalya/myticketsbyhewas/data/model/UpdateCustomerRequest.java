@@ -2,9 +2,6 @@ package com.jayanidukaushalya.myticketsbyhewas.data.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Request body for updating the authenticated customer's profile.
- */
 public class UpdateCustomerRequest {
 
     @SerializedName("firstName")
