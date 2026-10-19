@@ -1,6 +1,5 @@
 package com.jayanidukaushalya.myticketsbyhewas.ui.profile;
 
-import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,7 +16,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.snackbar.Snackbar;
 import com.jayanidukaushalya.myticketsbyhewas.R;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Ticket;
-import com.jayanidukaushalya.myticketsbyhewas.util.QrCodeUtils;
+import com.jayanidukaushalya.myticketsbyhewas.data.local.QrImageStore;
 import com.jayanidukaushalya.myticketsbyhewas.util.TelephonyUtils;
 import com.jayanidukaushalya.myticketsbyhewas.databinding.FragmentTicketDetailBinding;
 import com.jayanidukaushalya.myticketsbyhewas.sensor.LightBrightnessController;
@@ -216,10 +215,11 @@ public class TicketDetailFragment extends Fragment {
         if (ticketId == null || ticketId.trim().isEmpty()) return;
 
         // Fixed size so the QR is crisp and scannable.
-        Bitmap bitmap = QrCodeUtils.generateQrBitmap(ticketId, 600);
-        if (bitmap != null) {
-            binding.imageQrCode.setImageBitmap(bitmap);
-        }
+        QrImageStore.load(requireContext(), ticketId, 600, bitmap -> {
+            if (binding != null && bitmap != null) {
+                binding.imageQrCode.setImageBitmap(bitmap);
+            }
+        });
     }
 
     private void applyStatusStyle(String status) {

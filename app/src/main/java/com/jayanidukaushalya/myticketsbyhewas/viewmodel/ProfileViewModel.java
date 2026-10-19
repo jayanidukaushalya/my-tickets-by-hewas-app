@@ -12,6 +12,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.jayanidukaushalya.myticketsbyhewas.R;
+import com.jayanidukaushalya.myticketsbyhewas.data.local.QrImageStore;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Customer;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Ticket;
 import com.jayanidukaushalya.myticketsbyhewas.data.remote.CustomerApiClient;
@@ -157,6 +158,7 @@ public class ProfileViewModel extends AndroidViewModel {
         if (user != null) {
             ticketRepository.clearCacheForUser(user.getUid());
         }
+        QrImageStore.clear(getApplication());
         firebaseAuth.signOut();
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(getApplication().getString(R.string.default_web_client_id))
