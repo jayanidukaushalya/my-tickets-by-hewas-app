@@ -18,6 +18,7 @@ import com.google.android.material.snackbar.Snackbar;
 import com.jayanidukaushalya.myticketsbyhewas.R;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Ticket;
 import com.jayanidukaushalya.myticketsbyhewas.util.QrCodeUtils;
+import com.jayanidukaushalya.myticketsbyhewas.util.TelephonyUtils;
 import com.jayanidukaushalya.myticketsbyhewas.databinding.FragmentTicketDetailBinding;
 import com.jayanidukaushalya.myticketsbyhewas.viewmodel.ProfileViewModel;
 
@@ -172,6 +173,38 @@ public class TicketDetailFragment extends Fragment {
         } else {
             binding.buttonViewEvent.setOnClickListener(null);
         }
+
+        setupTelephonyActions(ticketId, eventTitle, ticketName, qty);
+    }
+
+    private void setupTelephonyActions(@Nullable String ticketId, @Nullable String eventTitle,
+                                       @Nullable String ticketName, int qty) {
+        if (!TelephonyUtils.canUseTelephony(requireContext())) {
+            binding.layoutTelephonyActions.setVisibility(View.GONE);
+            return;
+        }
+        binding.layoutTelephonyActions.setVisibility(View.VISIBLE);
+
+        binding.buttonCallSupport.setOnClickListener(v -> {
+            if (!TelephonyUtils.dial(requireContext(), getString(R.string.support_phone_number))) {
+                Snackbar.make(binding.getRoot(), R.string.error_no_dialer, Snackbar.LENGTH_SHORT).show();
+            }
+        });
+
+        binding.buttonSmsTicket.setEnabled(ticketId != null && !ticketId.isEmpty());
+        binding.buttonSmsTicket.setOnClickListener(v -> {
+            String ticketLine = (ticketName != null && !ticketName.isEmpty())
+                    ? qty + " × " + ticketName
+                    : qty + " ticket(s)";
+            String message = getString(R.string.sms_ticket_body,
+                    eventTitle != null ? eventTitle : "",
+                    ticketLine,
+                    binding.textEventDate.getText(),
+                    ticketId);
+            if (!TelephonyUtils.composeSms(requireContext(), null, message)) {
+                Snackbar.make(binding.getRoot(), R.string.error_no_sms_app, Snackbar.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void setQr(@Nullable String ticketId) {
