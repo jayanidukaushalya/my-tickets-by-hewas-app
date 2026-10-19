@@ -468,11 +468,11 @@ public class CheckoutFragment extends Fragment {
         purchaseApiClient.confirmPurchase(orderSessionId, token, new PurchaseApiClient.PurchaseCallback() {
             @Override
             public void onSuccess(PurchaseResponse purchase) {
-                String firstTicketId = null;
+                String firstPurchaseId = null;
                 if (purchase != null && purchase.getPurchases() != null && !purchase.getPurchases().isEmpty()) {
-                    firstTicketId = purchase.getPurchases().get(0).getTicketId();
+                    firstPurchaseId = purchase.getPurchases().get(0).getPurchaseId();
                 }
-                onAllConfirmed(firstTicketId);
+                onAllConfirmed(firstPurchaseId);
             }
 
             @Override

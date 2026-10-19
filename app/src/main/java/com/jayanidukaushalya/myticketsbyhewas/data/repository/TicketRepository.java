@@ -120,12 +120,15 @@ public class TicketRepository {
      */
     public void getTicketById(
             String ticketId,
-            MutableLiveData<Ticket> ticketData
+            MutableLiveData<Ticket> ticketData,
+            @Nullable Runnable onMissing
     ) {
         ioExecutor.execute(() -> {
             TicketEntity entity = ticketDao.getTicketById(ticketId);
             if (entity != null) {
                 ticketData.postValue(entity.toTicket());
+            } else if (onMissing != null) {
+                onMissing.run();
             }
         });
     }
