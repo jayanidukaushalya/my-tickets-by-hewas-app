@@ -2,10 +2,6 @@ package com.jayanidukaushalya.myticketsbyhewas.data.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Generic API response wrapper.
- * @param <T> The type of data contained in the response
- */
 public class ApiResponse<T> {
 
     @SerializedName("success")

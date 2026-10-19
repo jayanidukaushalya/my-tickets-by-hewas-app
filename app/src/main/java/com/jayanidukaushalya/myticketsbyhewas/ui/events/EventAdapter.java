@@ -64,29 +64,23 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         }
 
         void bind(Event event) {
-            // Title
             binding.textEventTitle.setText(event.getName());
 
-            // Category chip — show eventType, fall back to scheduleType
             String category = event.getEventType();
             if (category == null || category.isEmpty()) category = event.getScheduleType();
             binding.chipCategory.setText(category != null ? category.replace("_", " ") : "");
 
-            // Date — formatted using the first and last dates (for range) and first slot
             binding.textEventDate.setText(
                     EventScheduleFormatter.formatDateTimeDisplay(
                             event.getFirstDate(), 
                             event.getLastDate(), 
                             event.getFirstStartTime()));
 
-            // Venue — nested location.venue
             String venue = event.getVenueName();
             binding.textEventVenue.setText(venue != null ? venue : "");
 
-            // Price — derived from nested tickets
             binding.textEventPrice.setText(formatPrice(event));
 
-            // Banner image
             Glide.with(binding.imageEventBanner.getContext())
                     .load(event.getImage())
                     .placeholder(R.drawable.ic_event_placeholder)

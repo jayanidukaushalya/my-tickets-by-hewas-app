@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- ── Top half: camera preview ── -->
     <FrameLayout
         android:id="@+id/layout_camera"
         android:layout_width="match_parent"
@@ -20,7 +19,6 @@
             android:layout_height="match_parent"
             app:scaleType="fillCenter" />
 
-        <!-- Scan frame overlay -->
         <View
             android:id="@+id/scan_frame"
             android:layout_width="220dp"
@@ -28,7 +26,6 @@
             android:layout_gravity="center"
             android:background="@drawable/scan_frame_overlay" />
 
-        <!-- Toolbar overlaid on camera -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
@@ -40,7 +37,6 @@
             app:title="@string/title_admin_scanner"
             app:titleTextColor="@android:color/white" />
 
-        <!-- Camera permission rationale (shown when permission is denied) -->
         <LinearLayout
             android:id="@+id/layout_permission"
             android:layout_width="wrap_content"
@@ -72,7 +68,6 @@
         </LinearLayout>
     </FrameLayout>
 
-    <!-- ── Bottom half: stats + last scan result ── -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -85,7 +80,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Stats card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_stats"
                 android:layout_width="match_parent"
@@ -127,7 +121,6 @@
                         android:layout_marginTop="12dp"
                         android:orientation="horizontal">
 
-                        <!-- Total Sold -->
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -156,7 +149,6 @@
                             android:layout_height="match_parent"
                             android:background="?attr/colorOutlineVariant" />
 
-                        <!-- Total Scanned -->
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -183,7 +175,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Last scan result card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_scan_result"
                 android:layout_width="match_parent"
@@ -200,7 +191,6 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Status chip row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -261,7 +251,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Scan error card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_scan_error"
                 android:layout_width="match_parent"
@@ -300,7 +289,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Loading indicator while validating a scanned code -->
             <LinearLayout
                 android:id="@+id/layout_validating"
                 android:layout_width="match_parent"
@@ -324,7 +312,6 @@
                     android:textAppearance="?attr/textAppearanceBodyMedium" />
             </LinearLayout>
 
-            <!-- Instruction hint (shown when scanner is idle) -->
             <TextView
                 android:id="@+id/text_hint"
                 android:layout_width="match_parent"

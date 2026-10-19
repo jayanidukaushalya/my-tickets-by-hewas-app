@@ -26,17 +26,6 @@ public class EventRepository {
         retrofitClient = RetrofitClient.getInstance();
     }
 
-    /**
-     * Fetches one page of events with all supported filters.
-     *
-     * @param page         1-based page number
-     * @param search       nullable search query
-     * @param eventType    nullable event type filter
-     * @param scheduleType nullable schedule type filter
-     * @param eventsData   LiveData that receives the fetched list
-     * @param totalData    LiveData that receives the total count from the API
-     * @param errorData    LiveData that receives an error message on failure
-     */
     public void fetchEvents(
             int page,
             @Nullable String search,
@@ -56,8 +45,8 @@ public class EventRepository {
                 nullIfEmpty(scheduleType),
                 nullIfEmpty(dateFrom),
                 nullIfEmpty(dateTo),
-                null, // field
-                null  // order
+                null,
+                null
         ).enqueue(new Callback<ApiResponse<ApiListData<Event>>>() {
             @Override
             public void onResponse(

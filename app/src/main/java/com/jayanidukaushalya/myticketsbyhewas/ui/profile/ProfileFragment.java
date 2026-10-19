@@ -80,8 +80,6 @@ public class ProfileFragment extends Fragment {
         ticketAdapter.setOnTicketClickListener(ticket -> {
             Bundle args = new Bundle();
             args.putString("ticketId", ticket.getId());
-            // Pass full ticket snapshot so Ticket Details does not need
-            // a network call (and avoids marking the ticket as "used").
             args.putString("eventId", ticket.getEventId());
             args.putString("eventTitle", ticket.getEventTitle());
             args.putString("eventDate", ticket.getEventDate());
@@ -117,7 +115,6 @@ public class ProfileFragment extends Fragment {
                 binding.layoutNoTickets.setVisibility(View.GONE);
                 binding.recyclerTickets.setVisibility(View.VISIBLE);
                 binding.layoutOfflineNote.setVisibility(View.VISIBLE);
-                // Put already-used (activated) tickets at the bottom.
                 ArrayList<Ticket> sorted = new ArrayList<>(tickets);
                 sorted.sort((a, b) -> Boolean.compare(a.isUsed(), b.isUsed()));
                 ticketAdapter.submitList(sorted);

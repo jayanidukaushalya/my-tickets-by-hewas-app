@@ -14,7 +14,6 @@ public final class TelephonyUtils {
     private TelephonyUtils() {
     }
 
-    /** True when the device can place calls and send SMS (false on most tablets). */
     public static boolean canUseTelephony(Context context) {
         if (!context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) {
             return false;
@@ -24,13 +23,11 @@ public final class TelephonyUtils {
                 && telephonyManager.getPhoneType() != TelephonyManager.PHONE_TYPE_NONE;
     }
 
-    /** Opens the dialer with the number filled in; the user confirms the call. */
     public static boolean dial(Context context, String phoneNumber) {
         Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(phoneNumber)));
         return start(context, intent);
     }
 
-    /** Opens the SMS app with the message filled in; the user picks the recipient. */
     public static boolean composeSms(Context context, @Nullable String phoneNumber, String message) {
         String recipient = phoneNumber != null ? Uri.encode(phoneNumber) : "";
         Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + recipient));

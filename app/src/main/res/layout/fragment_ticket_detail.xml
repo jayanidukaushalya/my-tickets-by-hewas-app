@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:background="@color/background">
 
-    <!-- Header Toolbar -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -36,7 +35,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Full Width QR Code -->
             <FrameLayout
                 android:layout_width="320dp"
                 android:layout_height="320dp"
@@ -51,7 +49,6 @@
                     android:contentDescription="@string/label_qr_code"
                     tools:src="@drawable/ic_event_placeholder" />
 
-                <!-- Status Overlay Badge (Optionally shown over QR or below) -->
                 <TextView
                     android:id="@+id/text_ticket_status"
                     android:layout_width="wrap_content"
@@ -76,7 +73,6 @@
                 android:orientation="vertical"
                 android:padding="@dimen/spacing_md">
 
-                <!-- Main Info Card -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -92,7 +88,6 @@
                         android:orientation="vertical"
                         android:padding="@dimen/spacing_md">
 
-                        <!-- Event Badge / Category -->
                         <TextView
                             android:id="@+id/text_ticket_name"
                             android:layout_width="wrap_content"
@@ -106,7 +101,6 @@
                             tools:text="VIP ACCESS"
                             tools:visibility="visible" />
 
-                        <!-- Title -->
                         <TextView
                             android:id="@+id/text_event_title"
                             android:layout_width="match_parent"
@@ -125,7 +119,6 @@
                             android:background="@color/outline"
                             android:alpha="0.2" />
 
-                        <!-- Row: Date & Time -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -151,7 +144,6 @@
                                 tools:text="Thu, 02 Apr 2026 • 10:30 AM" />
                         </LinearLayout>
 
-                        <!-- Row: Location -->
                         <LinearLayout
                             android:id="@+id/layout_location"
                             android:layout_width="match_parent"
@@ -180,7 +172,6 @@
                                 tools:text="BMICH, Colombo" />
                         </LinearLayout>
 
-                        <!-- Row: Quantity -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -258,7 +249,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- View Event Details Action -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_view_event"
                     style="@style/Widget.Material3.Button.TonalButton"

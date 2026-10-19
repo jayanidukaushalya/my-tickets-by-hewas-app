@@ -45,7 +45,6 @@ public class ProfileViewModel extends AndroidViewModel {
         currentUser.setValue(firebaseAuth.getCurrentUser());
     }
 
-    /** Loads customer profile from the API (firstName, lastName, email). */
     public void loadCustomerProfile() {
         FirebaseUser user = firebaseAuth.getCurrentUser();
         if (user == null) {
@@ -94,13 +93,11 @@ public class ProfileViewModel extends AndroidViewModel {
         });
     }
 
-    /** Look up a single ticket from the local cache. Used by TicketDetailFragment. */
     public void loadCachedTicket(String ticketId, MutableLiveData<Ticket> ticketData) {
         ticketRepository.getTicketById(ticketId, ticketData,
                 () -> syncThenLoadTicket(ticketId, ticketData));
     }
 
-    /** A ticket that was just purchased is not cached yet, so sync once and look again. */
     private void syncThenLoadTicket(String ticketId, MutableLiveData<Ticket> ticketData) {
         FirebaseUser user = firebaseAuth.getCurrentUser();
         if (user == null) {

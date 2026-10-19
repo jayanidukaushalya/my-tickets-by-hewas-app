@@ -54,7 +54,6 @@ public class CheckoutFragment extends Fragment {
     private PurchaseApiClient purchaseApiClient;
     private CustomerApiClient customerApiClient;
 
-    /** Parsed list of all selected ticket types with quantities. */
     private final List<TicketItem> ticketItems = new ArrayList<>();
 
     private ReservationResponse pendingReservation;
@@ -98,8 +97,6 @@ public class CheckoutFragment extends Fragment {
         });
     }
 
-    // ── Arg parsing ─────────────────────────────────────────────────────────
-
     private String eventName;
     private String eventImageUrl;
     private String eventDateTime;
@@ -110,14 +107,12 @@ public class CheckoutFragment extends Fragment {
         Bundle args = getArguments();
         if (args == null) return;
         
-        // Parse event info
         eventName = args.getString("eventName", "");
         eventImageUrl = args.getString("eventImageUrl", "");
         eventDateTime = args.getString("eventDateTime", "");
         eventVenue = args.getString("eventVenue", "");
         eventStartTime = args.getString("eventStartTime", "");
         
-        // Parse tickets
         String json = args.getString("ticketsJson");
         if (json == null || json.isEmpty()) return;
         try {
@@ -135,17 +130,12 @@ public class CheckoutFragment extends Fragment {
                 }
             }
         } catch (Exception e) {
-            // ignore parse errors — caught later in buildTicketStub
         }
     }
-
-    // ── Toolbar ──────────────────────────────────────────────────────────────
 
     private void setupToolbar() {
         binding.toolbar.setNavigationOnClickListener(v -> NavHostFragment.findNavController(this).navigateUp());
     }
-
-    // ── Ticket stub UI ───────────────────────────────────────────────────────
 
     private void buildTicketStub() {
         if (ticketItems.isEmpty()) {
@@ -154,7 +144,6 @@ public class CheckoutFragment extends Fragment {
             return;
         }
 
-        // Load event image
         if (eventImageUrl != null && !eventImageUrl.isEmpty()) {
             com.bumptech.glide.Glide.with(this)
                     .load(eventImageUrl)
@@ -163,7 +152,6 @@ public class CheckoutFragment extends Fragment {
                     .into(binding.imageEventThumbnail);
         }
 
-        // Set event info
         binding.textEventName.setText(eventName != null ? eventName : "");
         binding.textEventDatetime.setText(eventDateTime != null ? eventDateTime : "");
         binding.textEventVenue.setText(eventVenue != null && !eventVenue.isEmpty() ? eventVenue : "");
@@ -192,26 +180,22 @@ public class CheckoutFragment extends Fragment {
 
             container.addView(row.getRoot());
 
-            // Divider between rows
             if (i < ticketItems.size() - 1) {
                 View divider = new View(requireContext());
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT, 1);
                 divider.setLayoutParams(lp);
-                divider.setBackgroundColor(0x1AFFFFFF); // outline_variant
+                divider.setBackgroundColor(0x1AFFFFFF);
                 container.addView(divider);
             }
         }
 
-        // Grand total in bottom bar
         String totalText = grandTotal > 0
                 ? String.format(Locale.US, "LKR %,.0f", grandTotal)
                 : getString(R.string.label_free_ticket);
         binding.textTotalPrice.setText(totalText);
         binding.buttonPayNow.setText(getString(R.string.action_pay_total, totalText));
     }
-
-    // ── Contact fields ───────────────────────────────────────────────────────
 
     private void populateContactInputs() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
@@ -286,8 +270,6 @@ public class CheckoutFragment extends Fragment {
         return new BuyerInfo(firstName, lastName, email, phone);
     }
 
-    // ── Reservation: single bulk reserve call ───────────────────────────────
-
     private void reserveAllAndStartPayment(BuyerInfo buyerInfo, @Nullable FirebaseUser user) {
         setLoading(true);
 
@@ -350,8 +332,6 @@ public class CheckoutFragment extends Fragment {
         }
     }
 
-    // ── PayHere ───────────────────────────────────────────────────────────────
-
     private void startPayHerePayment(BuyerInfo buyerInfo, ReservationResponse reservation) {
         if (reservation == null || reservation.getPayment() == null) {
             setLoading(false);
@@ -361,7 +341,6 @@ public class CheckoutFragment extends Fragment {
 
         ReservationResponse.PaymentInfo payment = reservation.getPayment();
 
-        // Use the amount from the API response (already calculated on backend)
         double amount = 0;
         try {
             amount = Double.parseDouble(payment.getAmount());
@@ -407,8 +386,6 @@ public class CheckoutFragment extends Fragment {
         }
         return sb.toString();
     }
-
-    // ── PayHere result ────────────────────────────────────────────────────────
 
     @Override
     @SuppressWarnings("deprecation")
@@ -504,7 +481,6 @@ public class CheckoutFragment extends Fragment {
             }
         }
 
-        // Guests cannot open tickets in the app, so only link signed-in users to the ticket
         String ticketLink = FirebaseAuth.getInstance().getCurrentUser() != null ? purchaseId : null;
         NotificationHelper.showPurchaseConfirmed(context, eventName, Math.max(ticketCount, 1), ticketLink);
 
@@ -521,13 +497,11 @@ public class CheckoutFragment extends Fragment {
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user != null && newlyPurchasedTicketId != null) {
-            // Navigate directly to the new ticket detail screen
             Bundle args = new Bundle();
             args.putString("ticketId", newlyPurchasedTicketId);
             NavHostFragment.findNavController(this)
                     .navigate(R.id.action_checkout_to_ticket_detail, args);
         } else if (user != null) {
-            // Fallback: Navigate to profile list if ID missing
             NavHostFragment.findNavController(this).navigate(R.id.nav_profile);
         } else {
             NavHostFragment.findNavController(this).navigateUp();
@@ -548,15 +522,13 @@ public class CheckoutFragment extends Fragment {
         snackbar.show();
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
     private void setLoading(boolean loading) {
         isProcessingPayment = loading;
         binding.buttonPayNow.setEnabled(!loading);
         if (loading) {
             binding.buttonPayNow.setText("Processing…");
         } else {
-            buildTicketStub(); // restore button text
+            buildTicketStub();
         }
     }
 
@@ -570,8 +542,6 @@ public class CheckoutFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
-
-    // ── Data classes ──────────────────────────────────────────────────────────
 
     private static final class TicketItem {
         final String ticketId;

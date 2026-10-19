@@ -34,17 +34,6 @@ public class TicketRepository {
         ticketDao = AppDatabase.getInstance(context).ticketDao();
     }
 
-    /**
-     * Offline-first ticket list for a signed-in user.
-     *
-     * 1. Immediately posts the cached (Room) tickets to [ticketsData] so the UI
-     *    renders instantly even without a network connection.
-     * 2. Fires a background network sync against GET /tickets/purchase.
-     * 3. On success, writes the fresh list to Room and re-posts to [ticketsData].
-     * 4. On network failure the cached data from step 1 is still shown —
-     *    [errorData] receives an informational message so the UI can optionally
-     *    display a "last synced" hint.
-     */
     public void syncAndLoadUserTickets(
             String userId,
             String authToken,
@@ -52,7 +41,6 @@ public class TicketRepository {
             MutableLiveData<String> errorData,
             @Nullable Runnable onComplete
     ) {
-        // Step 1 – serve cache immediately so UI is never blank.
         ioExecutor.execute(() -> {
             List<TicketEntity> cached = ticketDao.getTicketsForUser(userId);
             List<Ticket> cachedTickets = new ArrayList<>();
@@ -64,7 +52,6 @@ public class TicketRepository {
             }
         });
 
-        // Step 2 – network sync.
         retrofitClient.getApiService()
                 .getUserTickets("Bearer " + authToken)
                 .enqueue(new Callback<ApiResponse<ApiListData<Ticket>>>() {
@@ -78,15 +65,12 @@ public class TicketRepository {
                             List<Ticket> fresh = body.getData().getResults();
                             if (fresh == null) fresh = Collections.emptyList();
 
-                            // Step 3 – write to Room and push fresh data to UI.
                             final List<Ticket> finalFresh = fresh;
                             ioExecutor.execute(() -> {
-                                // Replace this user's tickets in Room.
                                 ticketDao.deleteTicketsForUser(userId);
                                 List<TicketEntity> entities = new ArrayList<>();
                                 for (Ticket t : finalFresh) {
                                     TicketEntity entity = TicketEntity.fromTicket(t);
-                                    // Ensure userId is stamped on every entity.
                                     if (entity.userId == null) entity.userId = userId;
                                     entities.add(entity);
                                 }
@@ -107,17 +91,12 @@ public class TicketRepository {
 
                     @Override
                     public void onFailure(Call<ApiResponse<ApiListData<Ticket>>> call, Throwable throwable) {
-                        // Network offline – cached data already posted; just inform UI.
                         errorData.postValue("Offline – showing your last synced tickets.");
                         if (onComplete != null) onComplete.run();
                     }
                 });
     }
 
-    /**
-     * Returns a single cached ticket by its orderLine id.
-     * Runs on a background thread; call from a ViewModel/executor accordingly.
-     */
     public void getTicketById(
             String ticketId,
             MutableLiveData<Ticket> ticketData,
@@ -133,10 +112,6 @@ public class TicketRepository {
         });
     }
 
-    /**
-     * Clears all locally cached tickets for a user. Call on sign-out so another
-     * user signing in on the same device cannot see stale data.
-     */
     public void clearCacheForUser(String userId) {
         ioExecutor.execute(() -> ticketDao.deleteTicketsForUser(userId));
     }
@@ -159,7 +134,6 @@ public class TicketRepository {
                                 Ticket t = response.body();
                                 ticketData.postValue(t);
 
-                                // Keep local cache in sync.
                                 if (t.getId() != null) {
                                     ioExecutor.execute(() -> ticketDao.updateStatus(t.getId(), t.getStatus()));
                                 }

@@ -7,10 +7,6 @@ import android.hardware.SensorManager;
 import android.view.Window;
 import android.view.WindowManager;
 
-/**
- * Raises screen brightness based on ambient light while a ticket QR code is shown,
- * so the code stays readable for the gate scanner.
- */
 public class LightBrightnessController implements SensorEventListener {
 
     private static final float MIN_BRIGHTNESS = 0.6f;

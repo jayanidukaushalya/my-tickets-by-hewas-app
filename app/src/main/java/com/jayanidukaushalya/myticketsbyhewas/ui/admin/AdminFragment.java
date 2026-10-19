@@ -61,7 +61,6 @@ public class AdminFragment extends Fragment {
         });
 
         viewModel.getIsAuthenticated().observe(getViewLifecycleOwner(), isAuthenticated -> {
-            // After login, navigate to the admin events list.
             if (Boolean.TRUE.equals(isAuthenticated) && !didNavigateToEvents) {
                 didNavigateToEvents = true;
                 NavController nav = Navigation.findNavController(requireView());
@@ -69,7 +68,6 @@ public class AdminFragment extends Fragment {
                 return;
             }
 
-            // When unauthenticated, show the Better Auth login section.
             boolean authed = Boolean.TRUE.equals(isAuthenticated);
             binding.layoutLogin.setVisibility(authed ? View.GONE : View.VISIBLE);
             binding.layoutTicketCheck.setVisibility(View.GONE);
@@ -134,7 +132,6 @@ public class AdminFragment extends Fragment {
     }
 
     private void showValidationError(String error) {
-        // If user is not authenticated, display errors on the login section instead.
         boolean showingLogin = binding.layoutLogin.getVisibility() == View.VISIBLE;
         if (showingLogin) {
             binding.cardResult.setVisibility(View.GONE);
@@ -159,7 +156,6 @@ public class AdminFragment extends Fragment {
     }
 
     private void onScanQrClicked() {
-        // QR scanner integration will be added later
     }
 
     @Override

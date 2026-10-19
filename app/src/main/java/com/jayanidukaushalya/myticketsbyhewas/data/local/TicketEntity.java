@@ -6,10 +6,6 @@ import androidx.room.PrimaryKey;
 
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Ticket;
 
-/**
- * Room entity that mirrors the fields returned by GET /tickets/purchase.
- * Keyed by orderLine id, scoped to a single user (userId).
- */
 @Entity(tableName = "tickets")
 public class TicketEntity {
 
@@ -30,7 +26,6 @@ public class TicketEntity {
     public int qty;
     public String eventLocation;
 
-    /** Convert to the Ticket model used by the rest of the app. */
     public Ticket toTicket() {
         Ticket t = new Ticket();
         t.setId(id);
@@ -49,7 +44,6 @@ public class TicketEntity {
         return t;
     }
 
-    /** Build from the network Ticket model. */
     public static TicketEntity fromTicket(Ticket t) {
         TicketEntity e = new TicketEntity();
         e.id = t.getId() != null ? t.getId() : "";

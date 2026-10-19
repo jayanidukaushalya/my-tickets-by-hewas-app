@@ -24,7 +24,6 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- State: Not logged in -->
     <LinearLayout
         android:id="@+id/layout_not_logged_in"
         android:layout_width="match_parent"
@@ -66,7 +65,6 @@
 
     </LinearLayout>
 
-    <!-- State: Logged in -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/layout_logged_in"
         android:layout_width="match_parent"
@@ -81,7 +79,6 @@
             android:orientation="vertical"
             android:paddingBottom="@dimen/spacing_xl">
 
-            <!-- Account section -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -110,7 +107,6 @@
                     android:orientation="vertical"
                     android:padding="@dimen/spacing_md">
 
-                    <!-- Profile Header (Simplified: Name & Email) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -171,7 +167,6 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Tickets section -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -183,7 +178,6 @@
                 android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
                 android:textColor="?attr/colorPrimary" />
 
-            <!-- Offline note (Enhanced UI) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/layout_offline_note"
                 android:layout_width="match_parent"

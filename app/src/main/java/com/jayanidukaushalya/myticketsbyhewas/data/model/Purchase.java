@@ -2,9 +2,6 @@ package com.jayanidukaushalya.myticketsbyhewas.data.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Model representing a purchase in the purchase history.
- */
 public class Purchase {
 
     @SerializedName("id")
@@ -95,9 +92,6 @@ public class Purchase {
         this.event = event;
     }
 
-    /**
-     * Nested ticket information in purchase history.
-     */
     public static class TicketInfo {
         @SerializedName("id")
         private String id;
@@ -133,9 +127,6 @@ public class Purchase {
         }
     }
 
-    /**
-     * Nested event information in purchase history.
-     */
     public static class EventInfo {
         @SerializedName("id")
         private String id;

@@ -15,7 +15,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header: Image with Text Overlay -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="160dp">
@@ -28,13 +27,11 @@
                 android:src="@drawable/ic_event_placeholder"
                 android:contentDescription="@null" />
 
-            <!-- Gradient Overlay for readability -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_ticket_gradient_overlay" />
 
-            <!-- Text Overlay -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -65,7 +62,6 @@
 
             </LinearLayout>
 
-            <!-- Status Badge (Top Right) -->
             <TextView
                 android:id="@+id/text_ticket_status"
                 android:layout_width="wrap_content"
@@ -82,7 +78,6 @@
 
         </FrameLayout>
 
-        <!-- Body: Combined Info -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

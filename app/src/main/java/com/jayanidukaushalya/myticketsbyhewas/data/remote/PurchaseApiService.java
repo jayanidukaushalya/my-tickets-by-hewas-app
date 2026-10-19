@@ -14,46 +14,20 @@ import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
 
-/**
- * Retrofit service interface for purchase-related API endpoints.
- */
 public interface PurchaseApiService {
 
-    /**
-     * Reserve tickets for purchase (Step 1 of 2).
-     * Supports both guest and authenticated users.
-     *
-     * @param authToken Optional Bearer token for authenticated users
-     * @param request Reservation request containing ticket ID, quantity, and optional customer info
-     * @return API response containing the reservation details and session ID
-     */
     @POST("tickets/purchase/reserve")
     Call<ApiResponse<ReservationResponse>> reserveTickets(
             @Header("Authorization") String authToken,
             @Body ReserveTicketsRequest request
     );
 
-    /**
-     * Confirm a purchase after payment (Step 2 of 2).
-     * Can be used by both guest and authenticated users.
-     *
-     * @param authToken Optional Bearer token for authenticated users
-     * @param request Confirmation request containing the session ID
-     * @return API response containing the confirmed purchase details
-     */
     @POST("tickets/purchase/confirm")
     Call<ApiResponse<PurchaseResponse>> confirmPurchase(
             @Header("Authorization") String authToken,
             @Body ConfirmPurchaseRequest request
     );
 
-    /**
-     * Get purchase history for the authenticated user.
-     * Requires authentication.
-     *
-     * @param authToken Bearer token for authentication
-     * @return API response containing the list of purchases
-     */
     @GET("tickets/purchase")
     Call<ApiResponse<ApiListData<Purchase>>> getPurchaseHistory(
             @Header("Authorization") String authToken

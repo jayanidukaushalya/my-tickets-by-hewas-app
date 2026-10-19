@@ -16,10 +16,6 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-/**
- * Implementation of CustomerApiClient using Retrofit.
- * Handles customer-related API operations with proper error handling and token management.
- */
 public class CustomerApiClientImpl implements CustomerApiClient {
 
     private static final String BASE_URL = BuildConfig.API_BASE_URL;
@@ -43,11 +39,6 @@ public class CustomerApiClientImpl implements CustomerApiClient {
         apiService = retrofit.create(CustomerApiService.class);
     }
 
-    /**
-     * Get singleton instance of CustomerApiClientImpl.
-     *
-     * @return Singleton instance
-     */
     public static synchronized CustomerApiClientImpl getInstance() {
         if (instance == null) {
             instance = new CustomerApiClientImpl();
@@ -137,12 +128,6 @@ public class CustomerApiClientImpl implements CustomerApiClient {
         });
     }
 
-    /**
-     * Convert HTTP status codes to user-friendly error messages.
-     *
-     * @param statusCode HTTP status code
-     * @return User-friendly error message
-     */
     private String getErrorMessage(int statusCode) {
         switch (statusCode) {
             case 400:

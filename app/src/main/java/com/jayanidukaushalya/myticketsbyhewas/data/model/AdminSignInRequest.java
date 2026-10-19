@@ -1,9 +1,5 @@
 package com.jayanidukaushalya.myticketsbyhewas.data.model;
 
-/**
- * Better Auth sign-in payload for Bearer token auth.
- * Endpoint: POST /api/auth/sign-in/email
- */
 public class AdminSignInRequest {
     private final String email;
     private final String password;

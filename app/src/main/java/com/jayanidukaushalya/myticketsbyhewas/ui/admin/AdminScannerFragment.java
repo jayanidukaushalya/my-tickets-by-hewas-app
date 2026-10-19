@@ -44,7 +44,6 @@ public class AdminScannerFragment extends Fragment {
     private ExecutorService cameraExecutor;
     private BarcodeScanner barcodeScanner;
 
-    /** Guards against firing multiple validation calls for the same frame burst. */
     private final AtomicBoolean isProcessing = new AtomicBoolean(false);
 
     private final ActivityResultLauncher<String> cameraPermissionLauncher =
@@ -57,10 +56,6 @@ public class AdminScannerFragment extends Fragment {
                             showPermissionDenied();
                         }
                     });
-
-    // -------------------------------------------------------------------------
-    // Lifecycle
-    // -------------------------------------------------------------------------
 
     @Nullable
     @Override
@@ -106,10 +101,6 @@ public class AdminScannerFragment extends Fragment {
         binding = null;
     }
 
-    // -------------------------------------------------------------------------
-    // Setup helpers
-    // -------------------------------------------------------------------------
-
     private void setupToolbar() {
         binding.toolbar.setNavigationOnClickListener(v ->
                 Navigation.findNavController(requireView()).popBackStack());
@@ -142,7 +133,6 @@ public class AdminScannerFragment extends Fragment {
             boolean validating = Boolean.TRUE.equals(loading);
             binding.layoutValidating.setVisibility(validating ? View.VISIBLE : View.GONE);
             if (validating) {
-                // Hide previous result while a new scan is being validated.
                 binding.cardScanResult.setVisibility(View.GONE);
                 binding.cardScanError.setVisibility(View.GONE);
                 binding.textHint.setVisibility(View.GONE);
@@ -154,10 +144,6 @@ public class AdminScannerFragment extends Fragment {
             Navigation.findNavController(requireView()).popBackStack(R.id.nav_admin, false);
         });
     }
-
-    // -------------------------------------------------------------------------
-    // Camera
-    // -------------------------------------------------------------------------
 
     private void checkCameraPermission() {
         if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
@@ -234,10 +220,6 @@ public class AdminScannerFragment extends Fragment {
         binding.layoutPermission.setVisibility(View.VISIBLE);
     }
 
-    // -------------------------------------------------------------------------
-    // Scan logic
-    // -------------------------------------------------------------------------
-
     private void onQrCodeDetected(String ticketId) {
         adminViewModel.clearResult();
         adminViewModel.validateTicket(ticketId);
@@ -251,10 +233,6 @@ public class AdminScannerFragment extends Fragment {
         binding.layoutValidating.setVisibility(View.GONE);
         binding.textHint.setVisibility(View.VISIBLE);
     }
-
-    // -------------------------------------------------------------------------
-    // UI updates
-    // -------------------------------------------------------------------------
 
     private void updateStatsCard(EventStats stats) {
         if (stats == null) {
@@ -284,7 +262,7 @@ public class AdminScannerFragment extends Fragment {
                 chipColor = ContextCompat.getColor(requireContext(),
                         com.google.android.material.R.color.design_default_color_on_surface);
                 break;
-            default: // expired / unknown
+            default:
                 chipColor = ContextCompat.getColor(requireContext(),
                         com.google.android.material.R.color.design_default_color_error);
                 break;

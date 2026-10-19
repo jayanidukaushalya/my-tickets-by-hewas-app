@@ -40,7 +40,6 @@ public class TicketDetailFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        // Share the same ViewModel instance as ProfileFragment so the cache is warm.
         viewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
         brightnessController = new LightBrightnessController(requireActivity().getWindow());
 
@@ -56,7 +55,6 @@ public class TicketDetailFragment extends Fragment {
 
         String ticketId = args.getString("ticketId");
 
-        // Fast path: ProfileFragment passes the full snapshot when navigating from the list.
         boolean hasSnapshot =
                 args.getString("eventTitle") != null
                         && args.getString("eventDate") != null
@@ -69,8 +67,6 @@ public class TicketDetailFragment extends Fragment {
             return;
         }
 
-        // Slow path (e.g. from Checkout where only ticketId is passed):
-        // look up the ticket in the local Room cache via ProfileViewModel.
         if (ticketId == null || ticketId.isEmpty()) return;
 
         MutableLiveData<Ticket> ticketData = new MutableLiveData<>();
@@ -85,8 +81,6 @@ public class TicketDetailFragment extends Fragment {
         });
         viewModel.loadCachedTicket(ticketId, ticketData);
     }
-
-    // ── Rendering ─────────────────────────────────────────────────────────────
 
     private void renderTicketUiFromArgs(Bundle args) {
         renderTicketUi(
@@ -134,7 +128,6 @@ public class TicketDetailFragment extends Fragment {
         if (eventDate != null && eventDate.contains(" | ")) {
             String[] parts = eventDate.split("\\s*\\|\\s*");
             if (parts.length >= 2) {
-                // Keep only "Date | Time" and discard the rest (Location)
                 binding.textEventDate.setText(parts[0] + " | " + parts[1]);
             } else {
                 binding.textEventDate.setText(eventDate);
@@ -160,11 +153,9 @@ public class TicketDetailFragment extends Fragment {
             binding.layoutLocation.setVisibility(View.GONE);
         }
 
-        // Generate QR from raw ticketId only.
         setQr(ticketId);
 
         applyStatusStyle(status != null ? status : Ticket.STATUS_EXPIRED);
-
 
         if (eventId != null && !eventId.isEmpty()) {
             binding.buttonViewEvent.setOnClickListener(v -> {
@@ -210,11 +201,9 @@ public class TicketDetailFragment extends Fragment {
     }
 
     private void setQr(@Nullable String ticketId) {
-        // Keep QR area as white square via the FrameLayout background.
         binding.imageQrCode.setImageDrawable(null);
         if (ticketId == null || ticketId.trim().isEmpty()) return;
 
-        // Fixed size so the QR is crisp and scannable.
         QrImageStore.load(requireContext(), ticketId, 600, bitmap -> {
             if (binding != null && bitmap != null) {
                 binding.imageQrCode.setImageBitmap(bitmap);

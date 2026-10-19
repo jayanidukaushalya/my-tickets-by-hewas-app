@@ -74,8 +74,6 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
         viewModel.refresh();
     }
 
-    // ── RecyclerView & infinite scroll ───────────────────────────────────────
-
     private void setupRecyclerView() {
         adapter = new EventAdapter(this);
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
@@ -96,8 +94,6 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
             }
         });
     }
-
-    // ── Search ───────────────────────────────────────────────────────────────
 
     private void setupSearch() {
         binding.editSearch.setOnEditorActionListener((v, actionId, event) -> {
@@ -134,8 +130,6 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
             searchDebounceRunnable = null;
         }
     }
-
-    // ── Filter chips ─────────────────────────────────────────────────────────
 
     private void setupFilterChips() {
         setupEventTypeChip(binding.chipFilterConference, "conference");
@@ -193,7 +187,6 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
         picker.addOnPositiveButtonClickListener(selection -> {
             if (selection != null) {
                 viewModel.setDateRange(selection.first, selection.second);
-                // Highlight button when filter is active
                 binding.buttonDateRange.setIconTintResource(R.color.white);
                 binding.buttonDateRange.setBackgroundTintList(ColorStateList.valueOf(
                         ContextCompat.getColor(requireContext(), R.color.primary)));
@@ -202,15 +195,12 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
 
         picker.addOnNegativeButtonClickListener(v -> {
             viewModel.clearDateRange();
-            // Reset to default tonal look
             binding.buttonDateRange.setIconTintResource(R.color.white);
             binding.buttonDateRange.setBackgroundTintList(ColorStateList.valueOf(
                     ContextCompat.getColor(requireContext(), R.color.surface_variant)));
         });
 
         picker.addOnCancelListener(dialog -> {
-            // Optional: reset if they just dismiss without selection? 
-            // Usually we keep current state.
         });
 
         picker.show(getChildFragmentManager(), "DATE_RANGE_PICKER");
@@ -230,8 +220,6 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
             }
         }
     }
-
-    // ── Observers ────────────────────────────────────────────────────────────
 
     private void observeViewModel() {
         viewModel.getIsLoading().observe(getViewLifecycleOwner(), isLoading -> {
@@ -254,11 +242,6 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
         });
     }
 
-    /**
-     * Keeps list / empty in sync with loading. LiveData can deliver {@code events} before
-     * {@code isLoading} is false; the old logic skipped UI updates and left the list hidden.
-     * When there are items, always show the list (including stale data while refreshing).
-     */
     private void applyEventsContentState() {
         if (binding == null) {
             return;
@@ -276,8 +259,6 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
         }
         showEmptyState();
     }
-
-    // ── State helpers ─────────────────────────────────────────────────────────
 
     private void showEventsList(List<Event> events) {
         hideContentStates();
@@ -302,8 +283,6 @@ public class EventsFragment extends Fragment implements EventAdapter.OnEventClic
         binding.layoutEmpty.setVisibility(View.GONE);
         binding.layoutError.setVisibility(View.GONE);
     }
-
-    // ── Navigation ────────────────────────────────────────────────────────────
 
     @Override
     public void onEventClick(Event event) {
