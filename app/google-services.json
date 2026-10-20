@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "964893248931",
+    "project_id": "my-tickets-by-hewas",
+    "storage_bucket": "my-tickets-by-hewas.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:964893248931:android:7e934966f9fca341d59e16",
+        "android_client_info": {
+          "package_name": "com.jayanidukaushalya.myticketsbyhewas"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "964893248931-2b7flp8tflgo9rp1u89vbj7e7m0r27v2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jayanidukaushalya.myticketsbyhewas",
+            "certificate_hash": "ebc2993446a3e0266f8b6a275be1e66a450a4856"
+          }
+        },
+        {
+          "client_id": "964893248931-c30mtvoueake9h8dka923bhi14onj9kp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBATkMp1aZiA793OYPf-wQ4Y_s3jwu98Is"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "964893248931-c30mtvoueake9h8dka923bhi14onj9kp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
