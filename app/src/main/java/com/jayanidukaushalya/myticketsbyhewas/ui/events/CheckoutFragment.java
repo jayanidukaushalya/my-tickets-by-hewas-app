@@ -481,8 +481,11 @@ public class CheckoutFragment extends Fragment {
             }
         }
 
-        String ticketLink = FirebaseAuth.getInstance().getCurrentUser() != null ? purchaseId : null;
+        boolean isSignedIn = FirebaseAuth.getInstance().getCurrentUser() != null;
+        String ticketLink = isSignedIn ? purchaseId : null;
         NotificationHelper.showPurchaseConfirmed(context, eventName, Math.max(ticketCount, 1), ticketLink);
+
+        if (!isSignedIn) return;
 
         Date start = EventScheduleFormatter.parseIso(eventStartTime);
         if (start != null && purchase.getOrderId() != null) {
