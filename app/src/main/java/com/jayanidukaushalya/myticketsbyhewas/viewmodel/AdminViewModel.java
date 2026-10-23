@@ -3,6 +3,7 @@ package com.jayanidukaushalya.myticketsbyhewas.viewmodel;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -278,6 +279,10 @@ public class AdminViewModel extends AndroidViewModel {
     }
 
     public void validateTicket(String ticketId) {
+        validateTicket(ticketId, null);
+    }
+
+    public void validateTicket(String ticketId, @Nullable String eventId) {
         if (ticketId == null || ticketId.trim().isEmpty()) {
             errorMessage.setValue("Please enter a ticket ID.");
             return;
@@ -313,6 +318,7 @@ public class AdminViewModel extends AndroidViewModel {
 
         ticketRepository.validateTicket(
                 ticketId.trim(),
+                eventId,
                 token,
                 validatedTicket,
                 errorMessage,

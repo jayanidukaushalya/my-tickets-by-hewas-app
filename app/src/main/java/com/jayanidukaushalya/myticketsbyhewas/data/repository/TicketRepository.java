@@ -118,6 +118,7 @@ public class TicketRepository {
 
     public void validateTicket(
             String ticketId,
+            @Nullable String eventId,
             String authToken,
             MutableLiveData<Ticket> ticketData,
             MutableLiveData<String> errorData,
@@ -125,7 +126,7 @@ public class TicketRepository {
             @Nullable Runnable onUnauthorized
     ) {
         retrofitClient.getApiService()
-                .validateTicket(ticketId, "Bearer " + authToken)
+                .validateTicket(ticketId, eventId, "Bearer " + authToken)
                 .enqueue(new Callback<Ticket>() {
                     @Override
                     public void onResponse(Call<Ticket> call, Response<Ticket> response) {

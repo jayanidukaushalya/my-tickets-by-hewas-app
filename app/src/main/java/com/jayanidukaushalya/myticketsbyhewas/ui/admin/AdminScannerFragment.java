@@ -43,6 +43,8 @@ public class AdminScannerFragment extends Fragment {
     private AdminViewModel adminViewModel;
     private ExecutorService cameraExecutor;
     private BarcodeScanner barcodeScanner;
+    @Nullable
+    private String eventId;
 
     private final AtomicBoolean isProcessing = new AtomicBoolean(false);
 
@@ -78,7 +80,7 @@ public class AdminScannerFragment extends Fragment {
         barcodeScanner = BarcodeScanning.getClient(options);
 
         Bundle args = getArguments();
-        String eventId = args != null ? args.getString("eventId") : null;
+        eventId = args != null ? args.getString("eventId") : null;
         String eventName = args != null ? args.getString("eventName") : null;
         if (eventName != null && !eventName.isEmpty()) {
             binding.toolbar.setSubtitle(eventName);
@@ -222,7 +224,7 @@ public class AdminScannerFragment extends Fragment {
 
     private void onQrCodeDetected(String ticketId) {
         adminViewModel.clearResult();
-        adminViewModel.validateTicket(ticketId);
+        adminViewModel.validateTicket(ticketId, eventId);
     }
 
     private void resumeScanning() {

@@ -38,6 +38,7 @@ public interface ApiService {
     @GET("admin/tickets/validate/{ticketId}")
     Call<Ticket> validateTicket(
             @Path("ticketId") String ticketId,
+            @Query("eventId") String eventId,
             @Header("Authorization") String authToken
     );
 
