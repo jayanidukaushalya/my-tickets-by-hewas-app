@@ -2,6 +2,8 @@ package com.jayanidukaushalya.myticketsbyhewas.ui.admin;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
+import android.media.AudioManager;
+import android.media.ToneGenerator;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -44,6 +46,8 @@ public class AdminScannerFragment extends Fragment {
     private ExecutorService cameraExecutor;
     private BarcodeScanner barcodeScanner;
     @Nullable
+    private ToneGenerator toneGenerator;
+    @Nullable
     private String eventId;
 
     private final AtomicBoolean isProcessing = new AtomicBoolean(false);
@@ -79,6 +83,12 @@ public class AdminScannerFragment extends Fragment {
                 .build();
         barcodeScanner = BarcodeScanning.getClient(options);
 
+        try {
+            toneGenerator = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 100);
+        } catch (RuntimeException e) {
+            toneGenerator = null;
+        }
+
         Bundle args = getArguments();
         eventId = args != null ? args.getString("eventId") : null;
         String eventName = args != null ? args.getString("eventName") : null;
@@ -100,6 +110,10 @@ public class AdminScannerFragment extends Fragment {
         super.onDestroyView();
         cameraExecutor.shutdown();
         barcodeScanner.close();
+        if (toneGenerator != null) {
+            toneGenerator.release();
+            toneGenerator = null;
+        }
         binding = null;
     }
 
@@ -269,6 +283,9 @@ public class AdminScannerFragment extends Fragment {
                         com.google.android.material.R.color.design_default_color_error);
                 break;
         }
+        if (!"valid".equals(status)) {
+            playInvalidBeep();
+        }
         binding.chipStatus.setChipBackgroundColorResource(android.R.color.transparent);
         binding.chipStatus.setChipStrokeColorResource(android.R.color.transparent);
         binding.chipStatus.setTextColor(chipColor);
@@ -293,5 +310,12 @@ public class AdminScannerFragment extends Fragment {
         binding.textHint.setVisibility(View.GONE);
         binding.textScanError.setText(message);
         binding.cardScanError.setVisibility(View.VISIBLE);
+        playInvalidBeep();
+    }
+
+    private void playInvalidBeep() {
+        if (toneGenerator != null && isProcessing.get()) {
+            toneGenerator.startTone(ToneGenerator.TONE_SUP_ERROR, 400);
+        }
     }
 }
