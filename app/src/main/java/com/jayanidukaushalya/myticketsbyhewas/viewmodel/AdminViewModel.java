@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.jayanidukaushalya.myticketsbyhewas.BuildConfig;
+import com.jayanidukaushalya.myticketsbyhewas.data.remote.ApiErrors;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.ApiListData;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.ApiResponse;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.AdminSignInRequest;
@@ -26,7 +27,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -176,18 +176,8 @@ public class AdminViewModel extends AndroidViewModel {
                                     isAuthenticated.postValue(true);
                                 }
                             } else {
-                                String msg = "Admin login failed. Code: " + response.code();
-                                ResponseBody errBody = response.errorBody();
-                                if (errBody != null) {
-                                    try {
-                                        String err = errBody.string();
-                                        if (err != null && !err.isEmpty()) {
-                                            msg = err;
-                                        }
-                                    } catch (IOException ignored) {
-                                    }
-                                }
-                                errorMessage.postValue(msg);
+                                errorMessage.postValue(ApiErrors.read(response,
+                                        "Admin login failed. Code: " + response.code()));
                                 isAuthenticated.postValue(false);
                             }
                         } catch (TokenStorageException e) {
@@ -260,7 +250,7 @@ public class AdminViewModel extends AndroidViewModel {
                                 if (!clearOnFirstPage) {
                                     adminEventsPage = Math.max(1, adminEventsPage - 1);
                                 }
-                                errorMessage.postValue("Failed to load events. Code: " + response.code());
+                                errorMessage.postValue(ApiErrors.read(response, "Failed to load events. Code: " + response.code()));
                             }
                         } finally {
                             isAdminEventsLoading.postValue(false);

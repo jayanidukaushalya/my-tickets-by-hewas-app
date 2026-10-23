@@ -62,7 +62,7 @@ public class CustomerApiClientImpl implements CustomerApiClient {
                         callback.onFailure(errorMessage);
                     }
                 } else {
-                    callback.onFailure(getErrorMessage(response.code()));
+                    callback.onFailure(getErrorMessage(response));
                 }
             }
 
@@ -90,7 +90,7 @@ public class CustomerApiClientImpl implements CustomerApiClient {
                         callback.onFailure(errorMessage);
                     }
                 } else {
-                    callback.onFailure(getErrorMessage(response.code()));
+                    callback.onFailure(getErrorMessage(response));
                 }
             }
 
@@ -117,7 +117,7 @@ public class CustomerApiClientImpl implements CustomerApiClient {
                         callback.onFailure(err);
                     }
                 } else {
-                    callback.onFailure(getErrorMessage(response.code()));
+                    callback.onFailure(getErrorMessage(response));
                 }
             }
 
@@ -128,7 +128,13 @@ public class CustomerApiClientImpl implements CustomerApiClient {
         });
     }
 
-    private String getErrorMessage(int statusCode) {
+    private String getErrorMessage(Response<?> response) {
+        int statusCode = response.code();
+        if (statusCode == 401 || statusCode == 403) return getFallbackMessage(statusCode);
+        return ApiErrors.read(response, getFallbackMessage(statusCode));
+    }
+
+    private String getFallbackMessage(int statusCode) {
         switch (statusCode) {
             case 400:
                 return "Invalid request. Please check your input.";

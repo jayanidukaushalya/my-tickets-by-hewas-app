@@ -11,6 +11,7 @@ import com.jayanidukaushalya.myticketsbyhewas.data.local.TicketEntity;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.ApiListData;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.ApiResponse;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Ticket;
+import com.jayanidukaushalya.myticketsbyhewas.data.remote.ApiErrors;
 import com.jayanidukaushalya.myticketsbyhewas.data.remote.RetrofitClient;
 
 import java.util.ArrayList;
@@ -83,7 +84,7 @@ public class TicketRepository {
                         } else {
                             String msg = (body != null && body.getError() != null)
                                     ? body.getError()
-                                    : "Sync failed (code " + response.code() + "). Showing cached data.";
+                                    : ApiErrors.read(response, "Sync failed (code " + response.code() + "). Showing cached data.");
                             errorData.postValue(msg);
                             if (onComplete != null) onComplete.run();
                         }
@@ -144,9 +145,8 @@ public class TicketRepository {
                                     errorData.postValue("Unauthorized - please sign in again.");
                                     if (onUnauthorized != null) onUnauthorized.run();
                                 } else {
-                                    errorData.postValue(
-                                            "Ticket validation failed. Code: " + code
-                                    );
+                                    errorData.postValue(ApiErrors.read(response,
+                                            "Ticket validation failed. Code: " + code));
                                 }
                             }
                         } finally {

@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.MutableLiveData;
 
 import com.jayanidukaushalya.myticketsbyhewas.data.model.ApiListData;
+import com.jayanidukaushalya.myticketsbyhewas.data.remote.ApiErrors;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.ApiResponse;
 import com.jayanidukaushalya.myticketsbyhewas.data.model.Event;
 import com.jayanidukaushalya.myticketsbyhewas.data.remote.RetrofitClient;
@@ -62,7 +63,7 @@ public class EventRepository {
                 } else if (body != null && body.getError() != null) {
                     errorData.postValue(body.getError());
                 } else {
-                    errorData.postValue("Failed to load events. Code: " + response.code());
+                    errorData.postValue(ApiErrors.read(response, "Failed to load events. Code: " + response.code()));
                 }
             }
 
@@ -87,7 +88,7 @@ public class EventRepository {
                 } else if (body != null && body.getError() != null) {
                     errorData.postValue(body.getError());
                 } else {
-                    errorData.postValue("Event not found. Code: " + response.code());
+                    errorData.postValue(ApiErrors.read(response, "Event not found. Code: " + response.code()));
                 }
             }
 
