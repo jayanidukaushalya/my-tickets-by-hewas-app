@@ -33,6 +33,8 @@ public class MainActivity extends AppCompatActivity {
     @Nullable private NavController navController;
     @Nullable private ConnectivityManager connectivityManager;
     @Nullable private ConnectivityManager.NetworkCallback networkCallback;
+    private boolean isOffline;
+    private boolean isOfflineCapableDestination;
 
     private final ActivityResultLauncher<String> notificationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
@@ -72,6 +74,12 @@ public class MainActivity extends AppCompatActivity {
                     || destination.getId() == R.id.nav_profile
                     || destination.getId() == R.id.nav_admin;
             binding.bottomNavigation.setVisibility(isTopLevel ? View.VISIBLE : View.GONE);
+
+            // Tickets are cached locally, so these screens stay usable offline.
+            isOfflineCapableDestination = destination.getId() == R.id.nav_profile
+                    || destination.getId() == R.id.nav_ticket_detail
+                    || destination.getId() == R.id.nav_demo;
+            updateOfflineAlert();
         });
     }
 
@@ -106,26 +114,30 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onAvailable(@NonNull Network network) {
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    if (binding != null) {
-                        binding.globalOfflineAlert.setVisibility(View.GONE);
-                    }
+                    isOffline = false;
+                    updateOfflineAlert();
                 });
             }
 
             @Override
             public void onLost(@NonNull Network network) {
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    if (binding != null) {
-                        binding.globalOfflineAlert.setVisibility(View.VISIBLE);
-                    }
+                    isOffline = connectivityManager == null
+                            || connectivityManager.getActiveNetwork() == null;
+                    updateOfflineAlert();
                 });
             }
         };
         connectivityManager.registerNetworkCallback(networkRequest, networkCallback);
 
-        if (connectivityManager.getActiveNetwork() == null) {
-            binding.globalOfflineAlert.setVisibility(View.VISIBLE);
-        }
+        isOffline = connectivityManager.getActiveNetwork() == null;
+        updateOfflineAlert();
+    }
+
+    private void updateOfflineAlert() {
+        if (binding == null) return;
+        boolean show = isOffline && !isOfflineCapableDestination;
+        binding.globalOfflineAlert.setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
     @Override
