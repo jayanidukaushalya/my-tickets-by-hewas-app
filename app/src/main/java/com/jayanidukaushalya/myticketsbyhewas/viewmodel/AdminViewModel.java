@@ -225,8 +225,8 @@ public class AdminViewModel extends AndroidViewModel {
                         null,
                         null,
                         null,
-                        "createdAt",
-                        "desc"
+                        "date",
+                        "asc"
                 )
                 .enqueue(new Callback<ApiResponse<ApiListData<Event>>>() {
                     @Override
