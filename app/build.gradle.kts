@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
    alias(libs.plugins.android.application)
    id("com.google.gms.google-services")
 }
+
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+fun secret(name: String): String? =
+    localProperties.getProperty(name) ?: project.findProperty(name)?.toString()
 
 android {
     namespace = "com.jayanidukaushalya.myticketsbyhewas"
@@ -20,8 +30,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        manifestPlaceholders["MAPS_API_KEY"] = project.findProperty("MAPS_API_KEY") ?: ""
-        buildConfigField("String", "API_BASE_URL", "\"${project.findProperty("API_BASE_URL")?.toString() ?: "http://10.0.2.2:3000/api/"}\"")
+        manifestPlaceholders["MAPS_API_KEY"] = secret("MAPS_API_KEY") ?: ""
+        buildConfigField("String", "API_BASE_URL", "\"${secret("API_BASE_URL") ?: "http://10.0.2.2:3000/api/"}\"")
     }
 
     buildTypes {
